@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CapObjectifs — Objectifs, Tâches &amp; Épargne</title>
+  <meta name="description" content="Application web statique hors ligne pour suivre vos objectifs, tâches, revenus et épargne avec moteur de calcul jour/semaine/mois et sauvegarde JSON." />
+  <meta name="theme-color" content="#0E6245" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-var: #F1ECE3;
+      --border: #E6DDD0;
+      --text: #1A1C19;
+      --muted: #5D615B;
+      --primary: #0E6245;
+      --primary-dark: #08422E;
+      --primary-soft: #D9F0E6;
+      --on-primary-soft: #062E20;
+      --accent: #D9822B;
+      --accent-soft: #FFEBD6;
+      --on-accent-soft: #4A2500;
+      --success: #137A4D;
+      --success-soft: #DDF5E8;
+      --on-success-soft: #084028;
+      --danger: #C0392B;
+      --danger-soft: #FCE8E6;
+      --on-danger-soft: #6B140C;
+      --info-soft: #D4EEF3;
+      --on-info-soft: #05323B;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 12px rgba(14, 40, 30, 0.06);
+      --nav-h: 68px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E1512;
+      --surface: #16211C;
+      --surface-var: #202F28;
+      --border: #26362F;
+      --text: #EAF1EC;
+      --muted: #9EB0A6;
+      --primary: #52E0A0;
+      --primary-dark: #0A3223;
+      --primary-soft: #0D4D35;
+      --on-primary-soft: #C9F8DF;
+      --accent: #F5B041;
+      --accent-soft: #593800;
+      --on-accent-soft: #FFDFB0;
+      --success: #5AE8A8;
+      --success-soft: #0C482E;
+      --on-success-soft: #C8F7DF;
+      --danger: #FF7A6B;
+      --danger-soft: #5C1B15;
+      --on-danger-soft: #FFDAD5;
+      --info-soft: #0E4450;
+      --on-info-soft: #C2EFF8;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Layout shell */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-area {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-h) + 28px);
+    }
+
+    /* Navigation bar (mobile-first bottom bar) */
+    .nav-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 40;
+    }
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+    .nav-btn .ico {
+      width: 44px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: background 0.15s ease;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active .ico { background: var(--primary-soft); color: var(--on-primary-soft); }
+
+    @media (min-width: 860px) {
+      .app-shell { flex-direction: row; }
+      .nav-bar {
+        position: sticky;
+        top: 0;
+        width: 220px;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px 12px;
+        border-top: none;
+        border-right: 1px solid var(--border);
+        gap: 6px;
+      }
+      .nav-brand {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary);
+        padding: 6px 12px 20px;
+        width: 100%;
+      }
+      .nav-btn {
+        flex: none;
+        width: 100%;
+        height: 46px;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        border-radius: 12px;
+        padding: 0 12px;
+      }
+      .nav-btn .ico { width: 28px; height: 28px; }
+      .nav-btn.active { background: var(--primary-soft); color: var(--on-primary-soft); }
+      .nav-btn.active .ico { background: transparent; }
+      .main-area { padding: 24px 28px 40px; }
+    }
+    .nav-brand { display: none; }
+
+    /* Typography & headers */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #0E6245 0%, #08422E 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 22px;
+    }
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #10593E 0%, #0A3223 100%);
+    }
+    .hero-amount {
+      font-size: clamp(26px, 6vw, 36px);
+      font-weight: 800;
+      margin: 6px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-meta { font-size: 12px; opacity: 0.8; }
+    .hero-val { font-size: 14px; font-weight: 700; }
+    .hero-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.13);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .gold-pill {
+      background: rgba(255,255,255,0.16);
+      color: #F5B041;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-var);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hero-card .progress-track { background: rgba(255,255,255,0.2); }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .hero-card .progress-fill { background: #F5B041; }
+    .progress-fill.danger { background: var(--danger); }
+    .progress-fill.success { background: var(--success); }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .metric-pill { padding: 8px 8px; }
+      .metric-pill .m-val { font-size: 12px; }
+    }
+    .metric-pill {
+      background: var(--surface-var);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .metric-pill .m-lbl { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .metric-pill .m-val { font-size: 13.5px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Badges & Alerts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--success-soft); color: var(--on-success-soft); }
+    .badge-track { background: var(--primary-soft); color: var(--on-primary-soft); }
+    .badge-danger { background: var(--danger-soft); color: var(--on-danger-soft); }
+    .badge-warn { background: var(--accent-soft); color: var(--on-accent-soft); }
+    .badge-info { background: var(--info-soft); color: var(--on-info-soft); }
+    .badge-muted { background: var(--surface-var); color: var(--muted); }
+
+    .alert-banner {
+      background: var(--danger-soft);
+      color: var(--on-danger-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 42px;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    [data-theme="dark"] .btn-primary { color: #003823; }
+    .btn-soft { background: var(--primary-soft); color: var(--on-primary-soft); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+    .btn-icon {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 6px;
+      border-radius: 10px;
+      background: transparent;
+      border: none;
+      display: inline-grid;
+      place-items: center;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .btn-icon:hover { background: var(--surface-var); }
+    .btn-icon.danger { color: var(--danger); }
+    .btn-icon.primary { color: var(--primary); }
+    .btn-icon.star { color: var(--accent); }
+    .btn-full { width: 100%; }
+
+    /* Chips & segments */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .chip {
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      border-color: transparent;
+    }
+    .segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-var);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+    .segment button {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .segment button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 14.5px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+    .field-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .field-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    input[type="range"] { width: 100%; accent-color: var(--primary); margin: 10px 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 15, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    @media (min-width: 600px) { .modal { border-radius: 22px; } }
+    .modal h3 { margin: 0 0 14px; font-size: 19px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    /* List items */
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .item-title { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
+    .item-sub { font-size: 12.5px; color: var(--muted); }
+    .item-actions { display: flex; align-items: center; gap: 2px; }
+    .task-done { text-decoration: line-through; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px);
+      transform: translateX(-50%);
+      background: #1A1C19;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* Onboarding */
+    .onboarding-wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .demo-cta {
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+      border: 1px solid rgba(217, 130, 43, 0.35);
+    }
+
+    /* Chart */
+    .chart-wrap svg { width: 100%; height: 170px; display: block; }
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sim-result {
+      margin-top: 10px;
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--muted);
+    }
+    .empty-state .big-ico { font-size: 34px; margin-bottom: 8px; }
+    .empty-state h4 { margin: 0 0 6px; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <input type="file" id="jsonImportInput" accept="application/json,.json" class="hidden" />
+
+  <script>
+    /* =========================================================================
+     * CapObjectifs — Version web statique 100 % hors ligne (GitHub Pages)
+     * Persistance locale via localStorage + export / import JSON complet.
+     * Aucune donnée envoyée à un serveur externe.
+     * ========================================================================= */
+
+    const STORAGE_KEY = 'cap_objectifs_web_v1';
+    const SCHEMA_VERSION = 1;
+
+    // Constantes temporelles exactes (moyenne grégorienne : 365,25 / 12 = 30,4375 jours/mois)
+    const DAYS_PER_WEEK = 7;
+    const DAYS_PER_MONTH = 30.4375;
+
+    const STATUS_LABELS = {
+      ETUDIANT: 'Étudiant(e)',
+      SALARIE: 'Salarié(e)',
+      INDEPENDANT: 'Indépendant(e)',
+      COMMERCANT: 'Commerçant(e)',
+      AGRICULTEUR: 'Agriculteur(trice)',
+      ARTISAN: 'Artisan(e)',
+      SANS_EMPLOI: 'Sans emploi',
+      AUTRE: 'Autre'
+    };
+
+    const INCOME_TYPES = {
+      FIXE_MENSUEL: 'Fixe mensuel',
+      IRREGULIER: 'Irrégulier',
+      SAISONNIER: 'Saisonnier',
+      PAR_VENTE: 'Par vente',
+      MIXTE: 'Mixte'
+    };
+
+    const FREQUENCIES = {
+      JOURNALIERE: { label: 'Journalière', factor: 1 },
+      HEBDOMADAIRE: { label: 'Hebdomadaire', factor: DAYS_PER_WEEK },
+      MENSUELLE: { label: 'Mensuelle', factor: DAYS_PER_MONTH }
+    };
+
+    const PRIORITIES = {
+      HAUTE: { label: 'Haute', order: 0, badge: 'badge-danger' },
+      MOYENNE: { label: 'Moyenne', order: 1, badge: 'badge-warn' },
+      BASSE: { label: 'Basse', order: 2, badge: 'badge-muted' }
+    };
+
+    const TASK_STATUSES = {
+      A_FAIRE: 'À faire',
+      EN_COURS: 'En cours',
+      TERMINE: 'Terminé'
+    };
+
+    const DEPOSIT_SOURCES = {
+      ACTIVITE: 'Activité / Mission',
+      SALAIRE: 'Salaire',
+      VENTE: 'Vente',
+      DON: 'Don / Soutien',
+      ECONOMIE: 'Économie budget',
+      AUTRE: 'Autre'
+    };
+
+    const RELIABILITIES = {
+      ELEVEE: { label: 'Élevée (100 %)', weight: 1.0 },
+      MOYENNE: { label: 'Moyenne (75 %)', weight: 0.75 },
+      FAIBLE: { label: 'Faible (50 %)', weight: 0.5 }
+    };
+
+    const PRESET_CURRENCIES = ['FCFA', 'XOF', 'EUR', 'USD', 'MAD', 'GHS', 'NGN', 'CAD'];
+
+    const DEFAULT_STATE = {
+      profile: {
+        displayName: '',
+        status: 'ETUDIANT',
+        incomeType: 'IRREGULIER',
+        estimatedMonthlyIncome: null,
+        savingFrequency: 'JOURNALIERE',
+        currencyCode: 'FCFA',
+        numberFormat: 'ESPACE',
+        themeMode: 'SYSTEME',
+        hasCompletedOnboarding: false
+      },
+      goals: [],
+      deposits: [],
+      tasks: [],
+      incomeSources: []
+    };
+
+    let state = loadState();
+    let ui = {
+      tab: 'dashboard',
+      goalFilter: 'ALL',
+      savingsSubTab: 'deposits',
+      taskFilter: 'ALL',
+      taskSort: 'DUE_DATE',
+      simFreq: 'JOURNALIERE',
+      simAmount: 500,
+      toast: null,
+      toastTimer: null,
+      modal: null
+    };
+
+    /* ================= UTILITAIRES DATE (UTC sans décalage DST) ================= */
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isoToEpochDay(iso) {
+      if (!iso) return null;
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000);
+    }
+
+    function epochDayToISO(day) {
+      const d = new Date(day * 86400000);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${dd}`;
+    }
+
+    function addDaysISO(iso, delta) {
+      return epochDayToISO(isoToEpochDay(iso) + delta);
+    }
+
+    function formatDateFr(iso, short = false) {
+      if (!iso) return '—';
+      const day = isoToEpochDay(iso);
+      if (day === null) return iso;
+      const d = new Date(day * 86400000);
+      return d.toLocaleDateString('fr-FR', short
+        ? { day: '2-digit', month: 'short', timeZone: 'UTC' }
+        : { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    }
+
+    function formatDurationFr(days) {
+      if (!isFinite(days) || days <= 0) return '0 jour';
+      const r = Math.max(1, Math.round(days));
+      if (r < 14) return `${r} jour${r > 1 ? 's' : ''}`;
+      if (r < 60) {
+        const w = (r / DAYS_PER_WEEK).toFixed(1).replace('.0', '').replace('.', ',');
+        return `${w} sem. (${r} j)`;
+      }
+      const m = (r / DAYS_PER_MONTH).toFixed(1).replace('.0', '').replace('.', ',');
+      return `${m} mois (${r} j)`;
+    }
+
+    /* ================= FORMATAGE DEVISE & SÉCURITÉ XSS ================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSeparator() {
+      const mode = state.profile.numberFormat || 'ESPACE';
+      if (mode === 'POINT') return '.';
+      if (mode === 'VIRGULE') return ',';
+      return ' ';
+    }
+
+    function fmtMoney(amount, compact = false) {
+      const cur = (state.profile.currencyCode || 'FCFA').trim();
+      const val = isFinite(amount) ? amount : 0;
+      const abs = Math.abs(val);
+      if (compact && abs >= 1000000) {
+        return `${(val / 1000000).toFixed(1).replace('.0', '').replace('.', ',')} M ${cur}`;
+      }
+      if (compact && abs >= 100000) {
+        return `${Math.round(val / 1000)} k ${cur}`;
+      }
+      const sign = val < 0 ? '-' : '';
+      const intStr = String(Math.round(abs));
+      const sep = getSeparator();
+      const grouped = intStr.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+      return `${sign}${grouped} ${cur}`;
+    }
+
+    /* ================= STOCKAGE LOCAL (localStorage) ================= */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          deposits: Array.isArray(parsed.deposits) ? parsed.deposits : [],
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          incomeSources: Array.isArray(parsed.incomeSources) ? parsed.incomeSources : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast('Impossible d’enregistrer (stockage plein ou mode privé)');
+      }
+    }
+
+    function showToast(msg) {
+      ui.toast = msg;
+      clearTimeout(ui.toastTimer);
+      render();
+      ui.toastTimer = setTimeout(() => {
+        ui.toast = null;
+        const el = document.querySelector('.toast');
+        if (el) el.remove();
+      }, 2800);
+    }
+
+    function nextId(arr) {
+      return arr.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+    }
+
+    /* ================= MOTEUR DE CALCUL (formules documentées) ================= */
+
+    // Formule : conversion d'un montant exprimé en jour / semaine / mois vers un rythme journalier exact
+    function toDailyRate(amount, freqKey) {
+      const f = FREQUENCIES[freqKey] || FREQUENCIES.JOURNALIERE;
+      return (!isFinite(amount) || amount <= 0) ? 0 : amount / f.factor;
+    }
+
+    // Formule : capacité mensuelle pondérée = somme(montant_mensuel × poids_fiabilité)
+    function computeWeightedMonthlyIncome(sources) {
+      return sources.reduce((sum, s) => {
+        const w = (RELIABILITIES[s.reliability] || RELIABILITIES.MOYENNE).weight;
+        return sum + Math.max(0, Number(s.estimatedMonthlyAmount) || 0) * w;
+      }, 0);
+    }
+
+    // Formule : rythme réel observé = somme_versements / max(1, aujourd'hui - date_départ + 1)
+    function computeObservedDailyRate(deposits, fallbackStartISO = null, today = todayISO()) {
+      const total = deposits.reduce((s, d) => s + Math.max(0, Number(d.amount) || 0), 0);
+      if (total <= 0) return 0;
+      const tDay = isoToEpochDay(today);
+      const depositDays = deposits.map(d => isoToEpochDay(d.date)).filter(x => x !== null);
+      let origin = depositDays.length ? Math.min(...depositDays) : tDay;
+      if (fallbackStartISO) {
+        const fDay = isoToEpochDay(fallbackStartISO);
+        if (fDay !== null) origin = Math.min(origin, fDay);
+      }
+      const elapsedDays = Math.max(1, tDay - origin + 1);
+      return total / elapsedDays;
+    }
+
+    // Formules par objectif (sans division par zéro)
+    function computeGoalMetrics(goal, allDeposits, today = todayISO()) {
+      const goalDeposits = allDeposits.filter(d => Number(d.goalId) === Number(goal.id));
+      const saved = goalDeposits.reduce((s, d) => s + Math.max(0, Number(d.amount) || 0), 0);
+      const target = Math.max(0, Number(goal.targetAmount) || 0);
+
+      // 1. Montant restant = max(0, cible - épargné)
+      const remaining = Math.max(0, target - saved);
+
+      // 2. Progression = min(1, épargné / cible)
+      const progress = target > 0 ? Math.min(1, saved / target) : 1;
+
+      // 3. Rythme réel observé
+      const observedPerDay = computeObservedDailyRate(goalDeposits, goal.startDate, today);
+
+      // 4. Jours restants et rythme requis
+      const tDay = isoToEpochDay(today);
+      const dDay = goal.deadline ? isoToEpochDay(goal.deadline) : null;
+      const daysRemaining = dDay !== null ? dDay - tDay : null;
+      const isOverdue = remaining > 0 && daysRemaining !== null && daysRemaining < 0;
+      const effDays = daysRemaining !== null ? Math.max(1, daysRemaining) : null;
+
+      const requiredPerDay = remaining > 0 && effDays !== null ? remaining / effDays : (remaining <= 0 && dDay !== null ? 0 : null);
+
+      // 5. Temps nécessaire au rythme observé = ceil(restant / rythme_jour)
+      const projectedDays = remaining <= 0 ? 0 : (observedPerDay > 0 ? Math.max(1, Math.ceil(remaining / observedPerDay)) : null);
+      const projectedDate = projectedDays !== null ? addDaysISO(today, projectedDays) : null;
+
+      // 6. Comparaison rythme réel vs requis
+      const ratio = (requiredPerDay && requiredPerDay > 0 && observedPerDay > 0) ? observedPerDay / requiredPerDay : null;
+      let status = { key: 'NO_RATE', label: 'En attente de rythme', badge: 'badge-muted' };
+      if (remaining <= 0) status = { key: 'REACHED', label: 'Atteint', badge: 'badge-success' };
+      else if (isOverdue) status = { key: 'OVERDUE', label: 'Échéance dépassée', badge: 'badge-danger' };
+      else if (dDay === null) status = observedPerDay > 0 ? { key: 'NO_DEADLINE', label: 'Sans échéance', badge: 'badge-info' } : status;
+      else if (observedPerDay <= 0) status = { key: 'NO_RATE', label: 'En attente de rythme', badge: 'badge-muted' };
+      else if (ratio >= 1.05) status = { key: 'AHEAD', label: 'En avance', badge: 'badge-success' };
+      else if (ratio >= 0.90) status = { key: 'ON_TRACK', label: 'Dans les temps', badge: 'badge-track' };
+      else status = { key: 'BEHIND', label: 'En retard', badge: 'badge-danger' };
+
+      return {
+        goal, saved, target, remaining, progress,
+        daysRemaining, isOverdue,
+        requiredPerDay,
+        requiredPerWeek: requiredPerDay !== null ? requiredPerDay * DAYS_PER_WEEK : null,
+        requiredPerMonth: requiredPerDay !== null ? requiredPerDay * DAYS_PER_MONTH : null,
+        observedPerDay,
+        observedPerWeek: observedPerDay * DAYS_PER_WEEK,
+        observedPerMonth: observedPerDay * DAYS_PER_MONTH,
+        projectedDays,
+        projectedDate,
+        status
+      };
+    }
+
+    function computeSummary() {
+      const today = todayISO();
+      const metricsList = state.goals.map(g => computeGoalMetrics(g, state.deposits, today));
+      const totalTarget = state.goals.reduce((s, g) => s + Math.max(0, Number(g.targetAmount) || 0), 0);
+      const totalSaved = state.deposits.reduce((s, d) => s + Math.max(0, Number(d.amount) || 0), 0);
+      const totalRemaining = Math.max(0, totalTarget - totalSaved);
+      const globalProgress = totalTarget > 0 ? Math.min(1, totalSaved / totalTarget) : 0;
+      const globalObservedPerDay = computeObservedDailyRate(state.deposits, null, today);
+      const globalProjectedDays = (totalTarget > 0 && totalRemaining <= 0) ? 0
+        : (totalRemaining > 0 && globalObservedPerDay > 0 ? Math.max(1, Math.ceil(totalRemaining / globalObservedPerDay)) : null);
+      const primary = metricsList.find(m => m.goal.isPrimary)
+        || metricsList.find(m => m.status.key !== 'REACHED')
+        || metricsList[0]
+        || null;
+      const weightedMonth = computeWeightedMonthlyIncome(state.incomeSources);
+      return {
+        metricsList, totalTarget, totalSaved, totalRemaining, globalProgress,
+        globalObservedPerDay,
+        globalObservedPerWeek: globalObservedPerDay * DAYS_PER_WEEK,
+        globalObservedPerMonth: globalObservedPerDay * DAYS_PER_MONTH,
+        globalProjectedDays,
+        globalProjectedDate: globalProjectedDays !== null ? addDaysISO(today, globalProjectedDays) : null,
+        weightedMonth,
+        weightedDay: weightedMonth / DAYS_PER_MONTH,
+        behindCount: metricsList.filter(m => m.status.key === 'BEHIND' || m.status.key === 'OVERDUE').length,
+        reachedCount: metricsList.filter(m => m.status.key === 'REACHED').length,
+        primary
+      };
+    }
+
+    // Formule simulateur : durée = ceil(restant / taux_jour) ; total à l'échéance = épargné + taux_jour × jours_dispo
+    function simulateAtRate(target, saved, inputAmt, freqKey, deadlineISO) {
+      const today = todayISO();
+      const remaining = Math.max(0, target - saved);
+      const daily = toDailyRate(inputAmt, freqKey);
+      const daysNeeded = remaining <= 0 ? 0 : (daily > 0 ? Math.max(1, Math.ceil(remaining / daily)) : null);
+      const completionDate = daysNeeded !== null ? addDaysISO(today, daysNeeded) : null;
+      const daysAvail = deadlineISO ? Math.max(0, isoToEpochDay(deadlineISO) - isoToEpochDay(today)) : null;
+      const totalAtDeadline = daysAvail !== null ? saved + daily * daysAvail : null;
+      const delta = totalAtDeadline !== null ? totalAtDeadline - target : null;
+      let status = { label: 'En attente', badge: 'badge-muted' };
+      if (remaining <= 0) status = { label: 'Atteint', badge: 'badge-success' };
+      else if (daily <= 0) status = { label: 'Montant requis', badge: 'badge-muted' };
+      else if (deadlineISO === null) status = { label: 'Sans échéance', badge: 'badge-info' };
+      else if (totalAtDeadline >= target * 1.02) status = { label: 'En avance', badge: 'badge-success' };
+      else if (totalAtDeadline >= target * 0.98) status = { label: 'Dans les temps', badge: 'badge-track' };
+      else status = { label: 'En retard', badge: 'badge-danger' };
+      return {
+        daily,
+        weekly: daily * DAYS_PER_WEEK,
+        monthly: daily * DAYS_PER_MONTH,
+        daysNeeded,
+        completionDate,
+        totalAtDeadline,
+        delta,
+        status
+      };
+    }
+
+    /* ================= 3 SCÉNARIOS DE DÉMONSTRATION ================= */
+    function buildCombinedDemo() {
+      const t = todayISO();
+      return {
+        profile: {
+          displayName: 'Aïssatou & Démo',
+          status: 'ETUDIANT',
+          incomeType: 'MIXTE',
+          estimatedMonthlyIncome: 85000,
+          savingFrequency: 'JOURNALIERE',
+          currencyCode: 'FCFA',
+          numberFormat: 'ESPACE',
+          themeMode: state.profile.themeMode || 'SYSTEME',
+          hasCompletedOnboarding: true
+        },
+        goals: [
+          { id: 1, title: 'Téléphone (Profil Étudiant)', targetAmount: 120000, startDate: addDaysISO(t, -28), deadline: addDaysISO(t, 150), priority: 'HAUTE', category: 'Équipement', note: 'Scénario 1 : épargne quotidienne d’environ 500 à 600 FCFA/jour.', isPrimary: true },
+          { id: 2, title: 'Fonds d’urgence (Profil Salarié)', targetAmount: 300000, startDate: addDaysISO(t, -65), deadline: addDaysISO(t, 240), priority: 'HAUTE', category: 'Sécurité', note: 'Scénario 2 : versements mensuels réguliers de 25 000 FCFA.', isPrimary: false },
+          { id: 3, title: 'Réassort stock (Profil Commerçant)', targetAmount: 300000, startDate: addDaysISO(t, -21), deadline: null, priority: 'MOYENNE', category: 'Activité', note: 'Scénario 3 : sans date limite — durée projetée automatiquement.', isPrimary: false }
+        ],
+        deposits: [
+          { id: 1, goalId: 1, amount: 3500, date: addDaysISO(t, -26), source: 'ACTIVITE', note: 'Petits services' },
+          { id: 2, goalId: 1, amount: 4000, date: addDaysISO(t, -19), source: 'ECONOMIE', note: 'Économies transport' },
+          { id: 3, goalId: 1, amount: 3000, date: addDaysISO(t, -12), source: 'DON', note: 'Soutien familial' },
+          { id: 4, goalId: 1, amount: 4500, date: addDaysISO(t, -5), source: 'ACTIVITE', note: 'Dépannage informatique' },
+          { id: 5, goalId: 1, amount: 1500, date: addDaysISO(t, -1), source: 'ECONOMIE', note: 'Mise de côté du jour' },
+          { id: 6, goalId: 2, amount: 25000, date: addDaysISO(t, -60), source: 'SALAIRE', note: 'Virement M-2' },
+          { id: 7, goalId: 2, amount: 25000, date: addDaysISO(t, -30), source: 'SALAIRE', note: 'Virement M-1' },
+          { id: 8, goalId: 2, amount: 25000, date: addDaysISO(t, -2), source: 'SALAIRE', note: 'Virement ce mois' },
+          { id: 9, goalId: 3, amount: 18000, date: addDaysISO(t, -18), source: 'VENTE', note: 'Marge lot accessoires' },
+          { id: 10, goalId: 3, amount: 22000, date: addDaysISO(t, -9), source: 'VENTE', note: 'Ventes semaine' },
+          { id: 11, goalId: 3, amount: 15000, date: addDaysISO(t, -3), source: 'VENTE', note: 'Bénéfice boutique' }
+        ],
+        tasks: [
+          { id: 1, goalId: 1, title: 'Mettre de côté 500 FCFA aujourd’hui', dueDate: t, priority: 'HAUTE', status: 'A_FAIRE', note: '' },
+          { id: 2, goalId: 1, title: 'Comparer 3 offres fiables en boutique', dueDate: addDaysISO(t, 3), priority: 'MOYENNE', status: 'EN_COURS', note: 'Vérifier la garantie' },
+          { id: 3, goalId: 2, title: 'Vérifier le virement mensuel automatique', dueDate: addDaysISO(t, -1), priority: 'HAUTE', status: 'A_FAIRE', note: 'Rappel en retard' },
+          { id: 4, goalId: 3, title: 'Négocier la remise grossiste', dueDate: addDaysISO(t, 5), priority: 'MOYENNE', status: 'A_FAIRE', note: '' },
+          { id: 5, goalId: null, title: 'Exporter une sauvegarde JSON mensuelle', dueDate: addDaysISO(t, 7), priority: 'BASSE', status: 'A_FAIRE', note: '' }
+        ],
+        incomeSources: [
+          { id: 1, name: 'Activités / Missions ponctuelles', estimatedMonthlyAmount: 35000, reliability: 'MOYENNE', note: '' },
+          { id: 2, name: 'Revenu fixe mensuel (ex. salaire)', estimatedMonthlyAmount: 150000, reliability: 'ELEVEE', note: '' },
+          { id: 3, name: 'Revente / Marge commerciale', estimatedMonthlyAmount: 55000, reliability: 'FAIBLE', note: '' }
+        ]
+      };
+    }
+
+    function buildSingleDemo(idx) {
+      const t = todayISO();
+      const baseTheme = state.profile.themeMode || 'SYSTEME';
+      if (idx === 1) return {
+        profile: { displayName: 'Moussa', status: 'ETUDIANT', incomeType: 'IRREGULIER', estimatedMonthlyIncome: 30000, savingFrequency: 'JOURNALIERE', currencyCode: 'FCFA', numberFormat: 'ESPACE', themeMode: baseTheme, hasCompletedOnboarding: true },
+        goals: [{ id: 1, title: 'Téléphone performant', targetAmount: 120000, startDate: addDaysISO(t, -20), deadline: addDaysISO(t, 180), priority: 'HAUTE', category: 'Équipement', note: '500 FCFA/jour', isPrimary: true }],
+        deposits: [
+          { id: 1, goalId: 1, amount: 5000, date: addDaysISO(t, -18), source: 'ECONOMIE', note: 'Départ' },
+          { id: 2, goalId: 1, amount: 3500, date: addDaysISO(t, -10), source: 'ACTIVITE', note: 'Coup de main' },
+          { id: 3, goalId: 1, amount: 2000, date: addDaysISO(t, -3), source: 'DON', note: 'Épargne semaine' }
+        ],
+        tasks: [{ id: 1, goalId: 1, title: 'Épargner 500 FCFA aujourd’hui', dueDate: t, priority: 'HAUTE', status: 'A_FAIRE', note: '' }],
+        incomeSources: [{ id: 1, name: 'Petits services', estimatedMonthlyAmount: 25000, reliability: 'MOYENNE', note: '' }]
+      };
+      if (idx === 2) return {
+        profile: { displayName: 'Fatou', status: 'SALARIE', incomeType: 'FIXE_MENSUEL', estimatedMonthlyIncome: 250000, savingFrequency: 'MENSUELLE', currencyCode: 'FCFA', numberFormat: 'ESPACE', themeMode: baseTheme, hasCompletedOnboarding: true },
+        goals: [{ id: 1, title: 'Fonds d’urgence', targetAmount: 300000, startDate: addDaysISO(t, -90), deadline: addDaysISO(t, 270), priority: 'HAUTE', category: 'Sécurité', note: '25 000 FCFA/mois', isPrimary: true }],
+        deposits: [
+          { id: 1, goalId: 1, amount: 25000, date: addDaysISO(t, -85), source: 'SALAIRE', note: 'Mois 1' },
+          { id: 2, goalId: 1, amount: 25000, date: addDaysISO(t, -55), source: 'SALAIRE', note: 'Mois 2' },
+          { id: 3, goalId: 1, amount: 25000, date: addDaysISO(t, -25), source: 'SALAIRE', note: 'Mois 3' }
+        ],
+        tasks: [{ id: 1, goalId: 1, title: 'Programmer le prochain virement', dueDate: addDaysISO(t, 5), priority: 'HAUTE', status: 'A_FAIRE', note: '' }],
+        incomeSources: [{ id: 1, name: 'Salaire net', estimatedMonthlyAmount: 250000, reliability: 'ELEVEE', note: '' }]
+      };
+      return {
+        profile: { displayName: 'Ibrahima', status: 'COMMERCANT', incomeType: 'PAR_VENTE', estimatedMonthlyIncome: 180000, savingFrequency: 'HEBDOMADAIRE', currencyCode: 'FCFA', numberFormat: 'ESPACE', themeMode: baseTheme, hasCompletedOnboarding: true },
+        goals: [{ id: 1, title: 'Stock marchandises', targetAmount: 300000, startDate: addDaysISO(t, -30), deadline: null, priority: 'HAUTE', category: 'Activité', note: 'Sans échéance fixe', isPrimary: true }],
+        deposits: [
+          { id: 1, goalId: 1, amount: 20000, date: addDaysISO(t, -28), source: 'VENTE', note: 'Semaine 1' },
+          { id: 2, goalId: 1, amount: 18500, date: addDaysISO(t, -20), source: 'VENTE', note: 'Semaine 2' },
+          { id: 3, goalId: 1, amount: 24000, date: addDaysISO(t, -12), source: 'VENTE', note: 'Semaine 3' },
+          { id: 4, goalId: 1, amount: 19000, date: addDaysISO(t, -4), source: 'VENTE', note: 'Semaine 4' }
+        ],
+        tasks: [{ id: 1, goalId: 1, title: 'Faire l’inventaire des meilleures ventes', dueDate: t, priority: 'HAUTE', status: 'A_FAIRE', note: '' }],
+        incomeSources: [{ id: 1, name: 'Marge ventes boutique', estimatedMonthlyAmount: 120000, reliability: 'MOYENNE', note: '' }]
+      };
+    }
+
+    /* ================= THÈME ================= */
+    function applyTheme() {
+      const mode = state.profile.themeMode || 'SYSTEME';
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = mode === 'SOMBRE' || (mode === 'SYSTEME' && prefersDark);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      return isDark;
+    }
+
+    /* ================= GRAPHIQUE SVG PUR (zéro librairie externe) ================= */
+    function renderChartSvg(deposits, target) {
+      if (!deposits.length) {
+        return `<p class="item-sub" style="margin:6px 0">Ajoutez un premier versement pour voir la courbe d’évolution.</p>`;
+      }
+      const map = new Map();
+      deposits.forEach(d => {
+        if (!d.date) return;
+        map.set(d.date, (map.get(d.date) || 0) + Math.max(0, Number(d.amount) || 0));
+      });
+      const sorted = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      let running = 0;
+      const pts = sorted.map(([date, val]) => {
+        running += val;
+        return { date, day: isoToEpochDay(date), val: running };
+      });
+      const peak = Math.max(...pts.map(p => p.val), 1);
+      const maxVal = (target > peak && target <= peak * 3) ? target : peak * 1.15;
+      const W = 600, H = 160, pX = 16, pY = 14;
+      const uW = W - pX * 2, uH = H - pY * 2;
+      const minD = pts[0].day;
+      const span = Math.max(1, pts[pts.length - 1].day - minD);
+      const coords = pts.length === 1
+        ? [{ x: pX, y: pY + uH }, { x: W - pX, y: pY + uH * (1 - pts[0].val / maxVal) }]
+        : pts.map(p => ({ x: pX + uW * ((p.day - minD) / span), y: pY + uH * (1 - Math.min(1, p.val / maxVal)) }));
+
+      const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaD = `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${(pY + uH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(pY + uH).toFixed(1)} Z`;
+      const targetLine = (target > 0 && target <= maxVal)
+        ? `<line x1="${pX}" y1="${(pY + uH * (1 - target / maxVal)).toFixed(1)}" x2="${W - pX}" y2="${(pY + uH * (1 - target / maxVal)).toFixed(1)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>`
+        : '';
+
+      return `
+        <div class="chart-wrap">
+          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Graphique de progression de l’épargne">
+            <defs>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            ${[0, 0.33, 0.66, 1].map(r => `<line x1="${pX}" y1="${(pY + uH * r).toFixed(1)}" x2="${W - pX}" y2="${(pY + uH * r).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`).join('')}
+            ${targetLine}
+            <path d="${areaD}" fill="url(#capGrad)"/>
+            <path d="${lineD}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--primary)" stroke-width="2.5"/>`).join('')}
+          </svg>
+          <div class="chart-labels">
+            <span>${formatDateFr(pts[0].date, true)}</span>
+            <span class="mono" style="color:var(--primary);font-weight:700">${fmtMoney(pts[pts.length - 1].val)}</span>
+            <span>${formatDateFr(pts[pts.length - 1].date, true)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ================= VUES ================= */
+    function renderOnboarding() {
+      return `
+        <div class="onboarding-wrap">
+          <div class="card hero-card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <span style="font-size:28px">🎯</span>
+              <h1 style="margin:0;font-size:26px;font-weight:800">CapObjectifs</h1>
+            </div>
+            <p style="margin:0 0 10px;opacity:0.95;font-size:15px">Suivez vos objectifs, tâches, revenus et épargne à votre rythme, quel que soit votre profil.</p>
+            <div style="font-size:12px;opacity:0.85">🔒 100 % hors ligne • localStorage • Export / Import JSON • Zéro serveur</div>
+          </div>
+
+          <div class="card demo-cta">
+            <div style="font-weight:800;margin-bottom:4px">✨ Découvrir avec 3 profils d’exemple</div>
+            <p style="margin:0 0 12px;font-size:13px">Étudiant (500 FCFA/j), Salarié (25 000 FCFA/mois) et Commerçant (sans date limite) pour tester le moteur de calcul immédiatement.</p>
+            <button class="btn btn-outline btn-full" style="border-color:currentColor" onclick="loadCombinedDemo()">Charger les 3 scénarios de démo</button>
+          </div>
+
+          <form class="card" onsubmit="submitOnboarding(event)">
+            <h2 style="margin:0 0 4px;font-size:19px">Configurer mon profil</h2>
+            <p class="item-sub" style="margin:0 0 14px">Modifiable à tout moment dans l’onglet Profil.</p>
+            <div class="field">
+              <label>Prénom ou nom (optionnel)</label>
+              <input name="displayName" placeholder="Ex. Amadou, Awa, Studio…" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Votre statut</label>
+                <select name="status">${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+              </div>
+              <div class="field">
+                <label>Type de revenu</label>
+                <select name="incomeType">${Object.entries(INCOME_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Fréquence habituelle</label>
+                <select name="savingFrequency">${Object.entries(FREQUENCIES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>
+              </div>
+              <div class="field">
+                <label>Devise</label>
+                <select name="currencyCode">${PRESET_CURRENCIES.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Revenu mensuel estimé (optionnel)</label>
+              <input name="estimatedMonthlyIncome" type="number" min="0" step="any" placeholder="Ex. 150000" />
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Commencer avec mon profil</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderDashboard(summary, isDark) {
+      const today = todayISO();
+      const overdueTasks = state.tasks.filter(t => t.status !== 'TERMINE' && t.dueDate && t.dueDate < today).length;
+      const todayTasks = state.tasks.filter(t => t.status !== 'TERMINE' && t.dueDate === today).length;
+      const p = summary.primary;
+
+      const simTarget = p ? p.target : (summary.totalTarget > 0 ? summary.totalTarget : 100000);
+      const simSaved = p ? p.saved : summary.totalSaved;
+      const simDeadline = p ? p.goal.deadline : null;
+      const simMax = ui.simFreq === 'JOURNALIERE' ? 5000 : (ui.simFreq === 'HEBDOMADAIRE' ? 35000 : 150000);
+      const sim = simulateAtRate(simTarget, simSaved, ui.simAmount, ui.simFreq, simDeadline);
+
+      const alertParts = [];
+      if (summary.behindCount > 0) alertParts.push(`${summary.behindCount} objectif${summary.behindCount > 1 ? 's' : ''} en retard`);
+      if (overdueTasks > 0) alertParts.push(`${overdueTasks} tâche${overdueTasks > 1 ? 's' : ''} en retard`);
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">${state.profile.displayName ? 'Bonjour, ' + escapeHtml(state.profile.displayName) : 'Tableau de bord'}</h1>
+            <p class="page-sub">${escapeHtml(STATUS_LABELS[state.profile.status] || 'Profil')} • ${escapeHtml((FREQUENCIES[state.profile.savingFrequency] || FREQUENCIES.JOURNALIERE).label)}</p>
+          </div>
+          <button class="btn-icon" title="Changer le thème" onclick="toggleThemeQuick()">${isDark ? '☀️' : '🌙'}</button>
+        </div>
+
+        <div class="card hero-card">
+          <div class="hero-row">
+            <span class="hero-meta" style="font-size:13px;font-weight:700">Total épargné</span>
+            <span class="gold-pill mono">${Math.round(summary.globalProgress * 100)} %</span>
+          </div>
+          <div class="hero-amount mono">${fmtMoney(summary.totalSaved)}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${(summary.globalProgress * 100).toFixed(1)}%"></div></div>
+          <div class="hero-row" style="margin-top:12px">
+            <div><div class="hero-meta">Restant global</div><div class="hero-val mono">${fmtMoney(summary.totalRemaining)}</div></div>
+            <div style="text-align:right"><div class="hero-meta">Cible totale</div><div class="hero-val mono">${fmtMoney(summary.totalTarget)}</div></div>
+          </div>
+          ${summary.globalProjectedDate && summary.totalRemaining > 0 ? `
+            <div class="hero-note">
+              Au rythme réel (${fmtMoney(summary.globalObservedPerDay)}/j), atteint dans <strong>${formatDurationFr(summary.globalProjectedDays)}</strong> (${formatDateFr(summary.globalProjectedDate)}).
+            </div>` : ''}
+        </div>
+
+        ${alertParts.length ? `<div class="alert-banner">⚠️ ${escapeHtml(alertParts.join(' • '))}</div>` : ''}
+
+        <div class="grid-3" style="margin-bottom:14px">
+          <button class="btn btn-soft" onclick="openDepositModal()">+ Versement</button>
+          <button class="btn btn-soft" onclick="openGoalModal()">+ Objectif</button>
+          <button class="btn btn-soft" onclick="openTaskModal()">+ Tâche</button>
+        </div>
+
+        ${p ? `
+          <div class="card">
+            <div class="item-head">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--primary)">Objectif principal</div>
+                <div class="item-title">${escapeHtml(p.goal.title)}</div>
+              </div>
+              <span class="badge ${p.status.badge}">${p.status.label}</span>
+            </div>
+            <div class="progress-track" style="margin:10px 0 8px">
+              <div class="progress-fill ${p.status.key === 'BEHIND' || p.status.key === 'OVERDUE' ? 'danger' : (p.status.key === 'REACHED' || p.status.key === 'AHEAD' ? 'success' : '')}" style="width:${(p.progress * 100).toFixed(1)}%"></div>
+            </div>
+            <div class="hero-row" style="font-size:13px;margin-bottom:10px">
+              <span class="mono" style="font-weight:700">${fmtMoney(p.saved)} (${Math.round(p.progress * 100)} %)</span>
+              <span class="item-sub">${p.daysRemaining !== null ? (p.daysRemaining >= 0 ? p.daysRemaining + ' j restants' : (-p.daysRemaining) + ' j dépassés') : 'Sans échéance'}</span>
+            </div>
+            ${p.requiredPerDay !== null && p.remaining > 0 ? `
+              <div class="item-sub" style="margin-bottom:6px;font-weight:600">Rythme requis pour tenir la date limite :</div>
+              <div class="grid-3">
+                <div class="metric-pill"><div class="m-lbl">Par jour</div><div class="m-val mono">${fmtMoney(p.requiredPerDay, true)}</div></div>
+                <div class="metric-pill"><div class="m-lbl">Par sem.</div><div class="m-val mono">${fmtMoney(p.requiredPerWeek, true)}</div></div>
+                <div class="metric-pill"><div class="m-lbl">Par mois</div><div class="m-val mono">${fmtMoney(p.requiredPerMonth, true)}</div></div>
+              </div>` : ''}
+            ${p.projectedDays !== null && p.remaining > 0 ? `
+              <p class="item-sub" style="margin:10px 0 0">Rythme observé : ${fmtMoney(p.observedPerDay)}/j → atteint dans <strong>${formatDurationFr(p.projectedDays)}</strong> (${formatDateFr(p.projectedDate)}).</p>` : ''}
+          </div>
+        ` : `
+          <div class="card empty-state">
+            <div class="big-ico">🎯</div>
+            <h4>Aucun objectif pour l’instant</h4>
+            <p class="item-sub">Créez un objectif pour calculer votre rythme d’épargne par jour, semaine et mois.</p>
+            <button class="btn btn-primary" style="margin-top:10px" onclick="openGoalModal()">Créer un objectif</button>
+          </div>
+        `}
+
+        <div class="card">
+          <div style="font-weight:800;font-size:16px">🧮 Simulateur jour / semaine / mois</div>
+          <div class="item-sub" style="margin-bottom:8px">${p ? 'Basé sur : ' + escapeHtml(p.goal.title) : 'Simulation sur cible de ' + fmtMoney(simTarget)}</div>
+          <div class="chip-row">
+            ${Object.entries(FREQUENCIES).map(([k, f]) => `<button type="button" class="chip ${ui.simFreq === k ? 'active' : ''}" onclick="setSimFreq('${k}')">${f.label}</button>`).join('')}
+          </div>
+          <div class="field" style="margin-bottom:4px">
+            <label>Montant épargné (${FREQUENCIES[ui.simFreq].label.toLowerCase()}) — ${escapeHtml(state.profile.currencyCode)}</label>
+            <input id="simAmountInput" type="number" min="0" value="${ui.simAmount}" oninput="updateSimAmount(this.value)" />
+            <input type="range" min="0" max="${simMax}" step="${ui.simFreq === 'JOURNALIERE' ? 50 : 500}" value="${Math.min(ui.simAmount, simMax)}" oninput="updateSimAmount(this.value, true)" />
+          </div>
+          <div class="grid-3">
+            <div class="metric-pill"><div class="m-lbl">Éq. / jour</div><div class="m-val mono">${fmtMoney(sim.daily, true)}</div></div>
+            <div class="metric-pill"><div class="m-lbl">Éq. / sem.</div><div class="m-val mono">${fmtMoney(sim.weekly, true)}</div></div>
+            <div class="metric-pill"><div class="m-lbl">Éq. / mois</div><div class="m-val mono">${fmtMoney(sim.monthly, true)}</div></div>
+          </div>
+          <div class="sim-result">
+            <div class="hero-row">
+              <strong>${sim.daysNeeded === 0 ? 'Objectif déjà atteint !' : (sim.daysNeeded !== null ? 'Temps nécessaire : ' + formatDurationFr(sim.daysNeeded) : 'Saisissez un montant > 0')}</strong>
+              <span class="badge ${sim.status.badge}">${sim.status.label}</span>
+            </div>
+            ${sim.completionDate && sim.daysNeeded > 0 ? `<div style="font-size:12.5px;margin-top:4px">Date projetée : <strong>${formatDateFr(sim.completionDate)}</strong></div>` : ''}
+            ${sim.totalAtDeadline !== null ? `<div class="mono" style="font-size:12px;margin-top:4px">À la date limite : ${fmtMoney(sim.totalAtDeadline)} (${sim.delta >= 0 ? '+' : ''}${fmtMoney(sim.delta)})</div>` : ''}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hero-row" style="margin-bottom:8px">
+            <strong style="font-size:16px">📈 Évolution de l’épargne</strong>
+            <button class="btn-soft btn" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="setTab('savings')">Historique</button>
+          </div>
+          ${renderChartSvg(state.deposits, summary.totalTarget)}
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="item-sub">Capacité pondérée</div>
+            <div class="mono" style="font-size:17px;font-weight:800;margin:2px 0">${fmtMoney(summary.weightedMonth, true)}/m</div>
+            <div class="item-sub">${state.incomeSources.length} source${state.incomeSources.length > 1 ? 's' : ''}</div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="item-sub">Tâches actives</div>
+            <div style="font-size:17px;font-weight:800;margin:2px 0">${todayTasks} aujourd’hui</div>
+            <div class="item-sub" style="color:${overdueTasks > 0 ? 'var(--danger)' : 'var(--success)'}">${overdueTasks > 0 ? overdueTasks + ' en retard' : 'Aucun retard'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGoals(summary) {
+      const filters = [
+        ['ALL', 'Tous'],
+        ['ACTIVE', 'En cours'],
+        ['REACHED', 'Atteints'],
+        ['NO_DEADLINE', 'Sans échéance']
+      ];
+      const list = summary.metricsList.filter(m => {
+        if (ui.goalFilter === 'ACTIVE') return m.status.key !== 'REACHED';
+        if (ui.goalFilter === 'REACHED') return m.status.key === 'REACHED';
+        if (ui.goalFilter === 'NO_DEADLINE') return !m.goal.deadline;
+        return true;
+      });
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Objectifs</h1>
+            <p class="page-sub">${state.goals.length} objectif${state.goals.length > 1 ? 's' : ''} • ${summary.reachedCount} atteint${summary.reachedCount > 1 ? 's' : ''}</p>
+          </div>
+          <button class="btn btn-primary" onclick="openGoalModal()">+ Nouveau</button>
+        </div>
+        <div class="chip-row">
+          ${filters.map(([k, lbl]) => `<button class="chip ${ui.goalFilter === k ? 'active' : ''}" onclick="ui.goalFilter='${k}';render()">${lbl}</button>`).join('')}
+        </div>
+        ${list.length ? list.map(m => `
+          <div class="card">
+            <div class="item-head">
+              <div style="min-width:0;flex:1">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                  <span class="badge ${m.status.badge}">${m.status.label}</span>
+                  <span class="badge ${(PRIORITIES[m.goal.priority] || PRIORITIES.MOYENNE).badge}">${(PRIORITIES[m.goal.priority] || PRIORITIES.MOYENNE).label}</span>
+                </div>
+                <div class="item-title">${escapeHtml(m.goal.title)}</div>
+                <div class="item-sub">${escapeHtml(m.goal.category || 'Personnel')} • ${m.goal.deadline ? 'Échéance : ' + formatDateFr(m.goal.deadline) : 'Sans date limite'}</div>
+              </div>
+              <button class="btn-icon ${m.goal.isPrimary ? 'star' : ''}" title="Définir comme principal" onclick="setPrimaryGoal(${m.goal.id})">${m.goal.isPrimary ? '★' : '☆'}</button>
+            </div>
+            <div class="progress-track" style="margin:10px 0 8px">
+              <div class="progress-fill ${m.status.key === 'BEHIND' || m.status.key === 'OVERDUE' ? 'danger' : (m.status.key === 'REACHED' || m.status.key === 'AHEAD' ? 'success' : '')}" style="width:${(m.progress * 100).toFixed(1)}%"></div>
+            </div>
+            <div class="hero-row" style="font-size:13px;margin-bottom:8px">
+              <span class="mono" style="font-weight:700">${fmtMoney(m.saved)} / ${fmtMoney(m.target)}</span>
+              <span class="mono" style="color:var(--primary);font-weight:700">${Math.round(m.progress * 100)} %</span>
+            </div>
+            ${m.remaining <= 0 ? `<div style="color:var(--success);font-weight:700;font-size:13px">Objectif atteint !</div>` : `
+              ${m.requiredPerDay !== null ? `
+                <div class="grid-3" style="margin-bottom:8px">
+                  <div class="metric-pill"><div class="m-lbl">Req. / jour</div><div class="m-val mono">${fmtMoney(m.requiredPerDay, true)}</div></div>
+                  <div class="metric-pill"><div class="m-lbl">Req. / sem.</div><div class="m-val mono">${fmtMoney(m.requiredPerWeek, true)}</div></div>
+                  <div class="metric-pill"><div class="m-lbl">Req. / mois</div><div class="m-val mono">${fmtMoney(m.requiredPerMonth, true)}</div></div>
+                </div>` : ''}
+              <div class="item-sub">Reste <strong>${fmtMoney(m.remaining)}</strong>${m.projectedDays !== null ? ` • Rythme réel ${fmtMoney(m.observedPerDay)}/j → atteint dans <strong>${formatDurationFr(m.projectedDays)}</strong> (${formatDateFr(m.projectedDate)})` : ' • Ajoutez un versement lié pour calculer la date projetée.'}</div>
+            `}
+            ${m.goal.note ? `<div class="item-sub" style="margin-top:6px">${escapeHtml(m.goal.note)}</div>` : ''}
+            <div class="item-actions" style="justify-content:flex-end;margin-top:6px">
+              <button class="btn-icon primary" title="Modifier" onclick="openGoalModal(${m.goal.id})">✏️</button>
+              <button class="btn-icon danger" title="Supprimer" onclick="deleteGoal(${m.goal.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('') : `
+          <div class="card empty-state">
+            <div class="big-ico">🎯</div>
+            <h4>Aucun objectif dans cette vue</h4>
+            <button class="btn btn-primary" style="margin-top:10px" onclick="openGoalModal()">Ajouter un objectif</button>
+          </div>
+        `}
+      `;
+    }
+
+    function renderSavings(summary) {
+      const goalsById = Object.fromEntries(state.goals.map(g => [Number(g.id), g.title]));
+      const isDep = ui.savingsSubTab === 'deposits';
+      const sortedDep = [...state.deposits].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const rawSum = state.incomeSources.reduce((s, x) => s + Math.max(0, Number(x.estimatedMonthlyAmount) || 0), 0);
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Épargne &amp; Revenus</h1>
+            <p class="page-sub">${fmtMoney(summary.totalSaved)} cumulés</p>
+          </div>
+          <button class="btn btn-primary" onclick="${isDep ? 'openDepositModal()' : 'openSourceModal()'}">+ ${isDep ? 'Versement' : 'Source'}</button>
+        </div>
+        <div class="segment">
+          <button class="${isDep ? 'active' : ''}" onclick="ui.savingsSubTab='deposits';render()">Versements (${state.deposits.length})</button>
+          <button class="${!isDep ? 'active' : ''}" onclick="ui.savingsSubTab='sources';render()">Revenus (${state.incomeSources.length})</button>
+        </div>
+        ${isDep ? `
+          <div class="card">
+            <strong style="font-size:15px">Rythme réel observé</strong>
+            <div class="grid-3" style="margin:10px 0 12px">
+              <div class="metric-pill"><div class="m-lbl">Par jour</div><div class="m-val mono">${fmtMoney(summary.globalObservedPerDay, true)}</div></div>
+              <div class="metric-pill"><div class="m-lbl">Par sem.</div><div class="m-val mono">${fmtMoney(summary.globalObservedPerWeek, true)}</div></div>
+              <div class="metric-pill"><div class="m-lbl">Par mois</div><div class="m-val mono">${fmtMoney(summary.globalObservedPerMonth, true)}</div></div>
+            </div>
+            ${renderChartSvg(state.deposits, summary.totalTarget)}
+          </div>
+          ${sortedDep.length ? sortedDep.map(d => `
+            <div class="card" style="padding:14px">
+              <div class="item-head">
+                <div style="flex:1;min-width:0">
+                  <div class="mono" style="font-size:16px;font-weight:800;color:var(--success)">+ ${fmtMoney(d.amount)}</div>
+                  <div class="item-sub">${formatDateFr(d.date)} • ${escapeHtml(DEPOSIT_SOURCES[d.source] || 'Autre')}</div>
+                  ${d.goalId && goalsById[d.goalId] ? `<span class="badge badge-track" style="margin-top:5px">${escapeHtml(goalsById[d.goalId])}</span>` : ''}
+                  ${d.note ? `<div class="item-sub" style="margin-top:4px">${escapeHtml(d.note)}</div>` : ''}
+                </div>
+                <div class="item-actions">
+                  <button class="btn-icon primary" onclick="openDepositModal(${d.id})">✏️</button>
+                  <button class="btn-icon danger" onclick="deleteDeposit(${d.id})">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `).join('') : `<div class="card empty-state"><div class="big-ico">💰</div><h4>Aucun versement enregistré</h4></div>`}
+        ` : `
+          <div class="card">
+            <strong style="font-size:15px">Capacité mensuelle agrégée</strong>
+            <div class="item-sub" style="margin:2px 0 10px">Pondération selon la fiabilité : Élevée 100 %, Moyenne 75 %, Faible 50 %.</div>
+            <div class="grid-3">
+              <div class="metric-pill"><div class="m-lbl">Brut / mois</div><div class="m-val mono">${fmtMoney(rawSum, true)}</div></div>
+              <div class="metric-pill"><div class="m-lbl">Pondéré / m</div><div class="m-val mono">${fmtMoney(summary.weightedMonth, true)}</div></div>
+              <div class="metric-pill"><div class="m-lbl">Pondéré / j</div><div class="m-val mono">${fmtMoney(summary.weightedDay, true)}</div></div>
+            </div>
+          </div>
+          ${state.incomeSources.length ? state.incomeSources.map(s => {
+            const rel = RELIABILITIES[s.reliability] || RELIABILITIES.MOYENNE;
+            const wVal = s.estimatedMonthlyAmount * rel.weight;
+            return `
+              <div class="card" style="padding:14px">
+                <div class="item-head">
+                  <div style="flex:1;min-width:0">
+                    <div class="item-title" style="margin:0">${escapeHtml(s.name)}</div>
+                    <div class="item-sub">${fmtMoney(s.estimatedMonthlyAmount)}/mois • Fiabilité : ${rel.label}</div>
+                    <div class="mono" style="font-size:12px;color:var(--primary);font-weight:700;margin-top:3px">Retenu : ${fmtMoney(wVal)}/mois (${fmtMoney(wVal / DAYS_PER_MONTH)}/j)</div>
+                    ${s.note ? `<div class="item-sub" style="margin-top:4px">${escapeHtml(s.note)}</div>` : ''}
+                  </div>
+                  <div class="item-actions">
+                    <button class="btn-icon primary" onclick="openSourceModal(${s.id})">✏️</button>
+                    <button class="btn-icon danger" onclick="deleteSource(${s.id})">🗑️</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="card empty-state"><div class="big-ico">💼</div><h4>Aucune source de revenu</h4></div>`}
+        `}
+      `;
+    }
+
+    function renderTasks() {
+      const today = todayISO();
+      const goalsById = Object.fromEntries(state.goals.map(g => [Number(g.id), g.title]));
+      const list = state.tasks.filter(t => {
+        if (ui.taskFilter === 'TODAY') return t.status !== 'TERMINE' && t.dueDate === today;
+        if (ui.taskFilter === 'OVERDUE') return t.status !== 'TERMINE' && t.dueDate && t.dueDate < today;
+        if (ui.taskFilter === 'DONE') return t.status === 'TERMINE';
+        return true;
+      }).sort((a, b) => {
+        const ad = a.status === 'TERMINE' ? 1 : 0;
+        const bd = b.status === 'TERMINE' ? 1 : 0;
+        if (ad !== bd) return ad - bd;
+        if (ui.taskSort === 'PRIORITY') {
+          const ap = (PRIORITIES[a.priority] || PRIORITIES.MOYENNE).order;
+          const bp = (PRIORITIES[b.priority] || PRIORITIES.MOYENNE).order;
+          if (ap !== bp) return ap - bp;
+        }
+        return (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31');
+      });
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Tâches</h1>
+            <p class="page-sub">${state.tasks.filter(t => t.status !== 'TERMINE').length} à réaliser</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTaskModal()">+ Ajouter</button>
+        </div>
+        <div class="hero-row" style="margin-bottom:8px">
+          <div class="chip-row" style="margin:0">
+            ${[['ALL', 'Toutes'], ['TODAY', 'Aujourd’hui'], ['OVERDUE', 'En retard'], ['DONE', 'Terminées']].map(([k, l]) =>
+              `<button class="chip ${ui.taskFilter === k ? 'active' : ''}" onclick="ui.taskFilter='${k}';render()">${l}</button>`).join('')}
+          </div>
+          <button class="btn btn-outline" style="min-height:36px;padding:4px 10px;font-size:12px" onclick="ui.taskSort=ui.taskSort==='DUE_DATE'?'PRIORITY':'DUE_DATE';render()">
+            ↕ ${ui.taskSort === 'DUE_DATE' ? 'Échéance' : 'Priorité'}
+          </button>
+        </div>
+        ${list.length ? list.map(t => {
+          const overdue = t.status !== 'TERMINE' && t.dueDate && t.dueDate < today;
+          const icon = t.status === 'TERMINE' ? '✅' : (t.status === 'EN_COURS' ? '⏳' : '⭕');
+          return `
+            <div class="card" style="padding:12px">
+              <div class="item-head" style="align-items:center">
+                <button class="btn-icon" title="Changer le statut (${TASK_STATUSES[t.status]})" onclick="cycleTask(${t.id})">${icon}</button>
+                <div style="flex:1;min-width:0">
+                  <div class="item-title ${t.status === 'TERMINE' ? 'task-done' : ''}" style="margin:0;font-size:15px">${escapeHtml(t.title)}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">
+                    <span class="badge ${(PRIORITIES[t.priority] || PRIORITIES.MOYENNE).badge}">${(PRIORITIES[t.priority] || PRIORITIES.MOYENNE).label}</span>
+                    <span class="badge ${overdue ? 'badge-danger' : 'badge-muted'}">${t.dueDate ? (overdue ? 'En retard • ' + formatDateFr(t.dueDate, true) : (t.dueDate === today ? 'Aujourd’hui' : formatDateFr(t.dueDate, true))) : 'Sans date'}</span>
+                    ${t.goalId && goalsById[t.goalId] ? `<span class="badge badge-track">${escapeHtml(goalsById[t.goalId])}</span>` : ''}
+                  </div>
+                  ${t.note ? `<div class="item-sub" style="margin-top:4px">${escapeHtml(t.note)}</div>` : ''}
+                </div>
+                <div class="item-actions">
+                  <button class="btn-icon primary" onclick="openTaskModal(${t.id})">✏️</button>
+                  <button class="btn-icon danger" onclick="deleteTask(${t.id})">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') : `<div class="card empty-state"><div class="big-ico">✅</div><h4>Aucune tâche dans cette vue</h4></div>`}
+      `;
+    }
+
+    function renderSettings() {
+      const p = state.profile;
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profil &amp; Paramètres</h1>
+            <p class="page-sub">Personnalisation et sauvegarde locale hors ligne.</p>
+          </div>
+        </div>
+
+        <form class="card" onsubmit="saveProfileForm(event)">
+          <strong style="font-size:16px">Mon profil &amp; affichage</strong>
+          <div class="field" style="margin-top:10px">
+            <label>Prénom ou nom</label>
+            <input name="displayName" value="${escapeHtml(p.displayName)}" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Statut</label>
+              <select name="status">${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${p.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+            </div>
+            <div class="field">
+              <label>Type de revenu</label>
+              <select name="incomeType">${Object.entries(INCOME_TYPES).map(([k, v]) => `<option value="${k}" ${p.incomeType === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Fréquence habituelle</label>
+              <select name="savingFrequency">${Object.entries(FREQUENCIES).map(([k, v]) => `<option value="${k}" ${p.savingFrequency === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+            </div>
+            <div class="field">
+              <label>Revenu mensuel estimé</label>
+              <input name="estimatedMonthlyIncome" type="number" min="0" step="any" value="${p.estimatedMonthlyIncome ?? ''}" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Devise</label>
+              <input name="currencyCode" maxlength="10" value="${escapeHtml(p.currencyCode)}" />
+            </div>
+            <div class="field">
+              <label>Format</label>
+              <select name="numberFormat">
+                <option value="ESPACE" ${p.numberFormat === 'ESPACE' ? 'selected' : ''}>120 000</option>
+                <option value="POINT" ${p.numberFormat === 'POINT' ? 'selected' : ''}>120.000</option>
+                <option value="VIRGULE" ${p.numberFormat === 'VIRGULE' ? 'selected' : ''}>120,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Thème</label>
+              <select name="themeMode">
+                <option value="SYSTEME" ${p.themeMode === 'SYSTEME' ? 'selected' : ''}>Système</option>
+                <option value="CLAIR" ${p.themeMode === 'CLAIR' ? 'selected' : ''}>Clair</option>
+                <option value="SOMBRE" ${p.themeMode === 'SOMBRE' ? 'selected' : ''}>Sombre</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Enregistrer les paramètres</button>
+        </form>
+
+        <div class="card">
+          <strong style="font-size:16px">Sauvegarde &amp; transfert JSON</strong>
+          <p class="item-sub" style="margin:4px 0 12px">Exportez vos données pour sauvegarder ou transférer entre téléphone et ordinateur (compatible avec l’app Android).</p>
+          <div class="grid-2">
+            <button class="btn btn-soft" onclick="exportJson()">⬇️ Exporter JSON</button>
+            <button class="btn btn-outline" onclick="triggerImportJson()">⬆️ Importer JSON</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:16px">✨ Scénarios de démonstration</strong>
+          <p class="item-sub" style="margin:4px 0 10px">Remplace les données locales par un profil d’exemple prêt à tester.</p>
+          <button class="btn btn-soft btn-full" style="margin-bottom:8px" onclick="loadCombinedDemo()">Charger les 3 profils combinés</button>
+          <div class="grid-3">
+            <button class="btn btn-outline" style="font-size:12px;padding:6px" onclick="loadSingleDemo(1)">Étudiant</button>
+            <button class="btn btn-outline" style="font-size:12px;padding:6px" onclick="loadSingleDemo(2)">Salarié</button>
+            <button class="btn btn-outline" style="font-size:12px;padding:6px" onclick="loadSingleDemo(3)">Commerçant</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:16px">ℹ️ Limites connues du stockage local</strong>
+          <p class="item-sub" style="margin:6px 0 12px">
+            Les données sont stockées dans <strong>localStorage</strong> sur ce navigateur uniquement : elles ne sont pas synchronisées entre appareils et peuvent être effacées si vous videz le cache ou utilisez la navigation privée. Pensez à faire un export JSON régulier.
+          </p>
+          <button class="btn btn-danger btn-full" onclick="resetAll()">🗑️ Réinitialiser toutes les données</button>
+        </div>
+      `;
+    }
+
+    function renderModal() {
+      if (!ui.modal) return '';
+      const m = ui.modal;
+      if (m.type === 'goal') {
+        const g = m.item || { title: '', targetAmount: '', startDate: todayISO(), deadline: addDaysISO(todayISO(), 120), priority: 'MOYENNE', category: 'Équipement', note: '', isPrimary: state.goals.length === 0 };
+        const hasDeadline = m.item ? !!m.item.deadline : true;
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+            <form class="modal" onsubmit="submitGoalModal(event, ${g.id || 0})">
+              <h3>${g.id ? 'Modifier l’objectif' : 'Nouvel objectif'}</h3>
+              <div class="field"><label>Titre *</label><input name="title" required value="${escapeHtml(g.title)}" /></div>
+              <div class="grid-2">
+                <div class="field"><label>Montant cible (${escapeHtml(state.profile.currencyCode)}) *</label><input name="targetAmount" type="number" min="1" step="any" required value="${g.targetAmount}" /></div>
+                <div class="field"><label>Catégorie</label><input name="category" value="${escapeHtml(g.category)}" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Date de début</label><input name="startDate" type="date" value="${g.startDate || todayISO()}" /></div>
+                <div class="field"><label>Priorité</label>
+                  <select name="priority">${Object.entries(PRIORITIES).map(([k, v]) => `<option value="${k}" ${g.priority === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              <label class="field-check"><span>Définir une date limite</span><input type="checkbox" name="hasDeadline" ${hasDeadline ? 'checked' : ''} onchange="this.form.deadline.disabled=!this.checked" /></label>
+              <div class="field"><label>Date limite</label><input name="deadline" type="date" value="${g.deadline || addDaysISO(todayISO(), 120)}" ${hasDeadline ? '' : 'disabled'} /></div>
+              <label class="field-check"><span>Objectif principal</span><input type="checkbox" name="isPrimary" ${g.isPrimary ? 'checked' : ''} /></label>
+              <div class="field"><label>Note</label><textarea name="note" rows="2">${escapeHtml(g.note)}</textarea></div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+              </div>
+            </form>
+          </div>`;
+      }
+      if (m.type === 'deposit') {
+        const defGoal = state.goals.find(x => x.isPrimary)?.id ?? state.goals[0]?.id ?? '';
+        const d = m.item || { amount: '', date: todayISO(), goalId: defGoal, source: 'ACTIVITE', note: '' };
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+            <form class="modal" onsubmit="submitDepositModal(event, ${d.id || 0})">
+              <h3>${d.id ? 'Modifier le versement' : 'Nouveau versement'}</h3>
+              <div class="grid-2">
+                <div class="field"><label>Montant (${escapeHtml(state.profile.currencyCode)}) *</label><input name="amount" type="number" min="1" step="any" required value="${d.amount}" /></div>
+                <div class="field"><label>Date</label><input name="date" type="date" required value="${d.date || todayISO()}" /></div>
+              </div>
+              <div class="field"><label>Objectif lié</label>
+                <select name="goalId">
+                  <option value="">Global (non lié)</option>
+                  ${state.goals.map(g => `<option value="${g.id}" ${Number(d.goalId) === Number(g.id) ? 'selected' : ''}>${escapeHtml(g.title)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Source</label>
+                <select name="source">${Object.entries(DEPOSIT_SOURCES).map(([k, v]) => `<option value="${k}" ${d.source === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label>Note</label><textarea name="note" rows="2">${escapeHtml(d.note)}</textarea></div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+              </div>
+            </form>
+          </div>`;
+      }
+      if (m.type === 'task') {
+        const t = m.item || { title: '', dueDate: todayISO(), priority: 'MOYENNE', status: 'A_FAIRE', goalId: '', note: '' };
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+            <form class="modal" onsubmit="submitTaskModal(event, ${t.id || 0})">
+              <h3>${t.id ? 'Modifier la tâche' : 'Nouvelle tâche'}</h3>
+              <div class="field"><label>Intitulé *</label><input name="title" required value="${escapeHtml(t.title)}" /></div>
+              <div class="grid-2">
+                <div class="field"><label>Échéance (optionnel)</label><input name="dueDate" type="date" value="${t.dueDate || ''}" /></div>
+                <div class="field"><label>Priorité</label>
+                  <select name="priority">${Object.entries(PRIORITIES).map(([k, v]) => `<option value="${k}" ${t.priority === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Statut</label>
+                  <select name="status">${Object.entries(TASK_STATUSES).map(([k, v]) => `<option value="${k}" ${t.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+                </div>
+                <div class="field"><label>Objectif lié</label>
+                  <select name="goalId">
+                    <option value="">Indépendante</option>
+                    ${state.goals.map(g => `<option value="${g.id}" ${Number(t.goalId) === Number(g.id) ? 'selected' : ''}>${escapeHtml(g.title)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Note</label><textarea name="note" rows="2">${escapeHtml(t.note)}</textarea></div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+              </div>
+            </form>
+          </div>`;
+      }
+      if (m.type === 'source') {
+        const s = m.item || { name: '', estimatedMonthlyAmount: '', reliability: 'MOYENNE', note: '' };
+        return `
+          <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+            <form class="modal" onsubmit="submitSourceModal(event, ${s.id || 0})">
+              <h3>${s.id ? 'Modifier la source' : 'Nouvelle source de revenu'}</h3>
+              <div class="field"><label>Nom de la source *</label><input name="name" required value="${escapeHtml(s.name)}" /></div>
+              <div class="grid-2">
+                <div class="field"><label>Montant / mois (${escapeHtml(state.profile.currencyCode)}) *</label><input name="estimatedMonthlyAmount" type="number" min="1" step="any" required value="${s.estimatedMonthlyAmount}" /></div>
+                <div class="field"><label>Fiabilité</label>
+                  <select name="reliability">${Object.entries(RELIABILITIES).map(([k, v]) => `<option value="${k}" ${s.reliability === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="field"><label>Note</label><textarea name="note" rows="2">${escapeHtml(s.note)}</textarea></div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+              </div>
+            </form>
+          </div>`;
+      }
+      return '';
+    }
+
+    function render() {
+      const isDark = applyTheme();
+      const root = document.getElementById('app');
+      if (!state.profile.hasCompletedOnboarding) {
+        root.innerHTML = renderOnboarding() + (ui.toast ? `<div class="toast">${escapeHtml(ui.toast)}</div>` : '');
+        return;
+      }
+
+      const summary = computeSummary();
+      const navItems = [
+        ['dashboard', '📊', 'Tableau'],
+        ['goals', '🎯', 'Objectifs'],
+        ['savings', '💰', 'Épargne'],
+        ['tasks', '✅', 'Tâches'],
+        ['settings', '👤', 'Profil']
+      ];
+
+      let content = '';
+      if (ui.tab === 'dashboard') content = renderDashboard(summary, isDark);
+      else if (ui.tab === 'goals') content = renderGoals(summary);
+      else if (ui.tab === 'savings') content = renderSavings(summary);
+      else if (ui.tab === 'tasks') content = renderTasks();
+      else content = renderSettings();
+
+      root.innerHTML = `
+        <div class="app-shell">
+          <nav class="nav-bar" aria-label="Navigation principale">
+            <div class="nav-brand">🎯 CapObjectifs</div>
+            ${navItems.map(([key, ico, lbl]) => `
+              <button class="nav-btn ${ui.tab === key ? 'active' : ''}" onclick="setTab('${key}')">
+                <span class="ico">${ico}</span>
+                <span>${lbl}</span>
+              </button>
+            `).join('')}
+          </nav>
+          <main class="main-area">${content}</main>
+        </div>
+        ${renderModal()}
+        ${ui.toast ? `<div class="toast">${escapeHtml(ui.toast)}</div>` : ''}
+      `;
+    }
+
+    /* ================= ACTIONS ================= */
+    function setTab(t) { ui.tab = t; render(); window.scrollTo({ top: 0 }); }
+    function closeModal() { ui.modal = null; render(); }
+
+    function setSimFreq(freq) {
+      ui.simFreq = freq;
+      ui.simAmount = freq === 'JOURNALIERE' ? 500 : (freq === 'HEBDOMADAIRE' ? 5000 : 25000);
+      render();
+    }
+
+    function updateSimAmount(val, fromSlider = false) {
+      ui.simAmount = Math.max(0, Number(val) || 0);
+      const summary = computeSummary();
+      const p = summary.primary;
+      const simTarget = p ? p.target : (summary.totalTarget > 0 ? summary.totalTarget : 100000);
+      const simSaved = p ? p.saved : summary.totalSaved;
+      const sim = simulateAtRate(simTarget, simSaved, ui.simAmount, ui.simFreq, p ? p.goal.deadline : null);
+      if (fromSlider) {
+        const inp = document.getElementById('simAmountInput');
+        if (inp) inp.value = ui.simAmount;
+      }
+      render();
+      if (!fromSlider) {
+        const inp = document.getElementById('simAmountInput');
+        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      }
+    }
+
+    function toggleThemeQuick() {
+      state.profile.themeMode = state.profile.themeMode === 'SOMBRE' ? 'CLAIR' : 'SOMBRE';
+      saveState();
+      render();
+    }
+
+    function submitOnboarding(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const inc = Number(fd.get('estimatedMonthlyIncome'));
+      state.profile = {
+        ...state.profile,
+        displayName: String(fd.get('displayName') || '').trim(),
+        status: String(fd.get('status') || 'AUTRE'),
+        incomeType: String(fd.get('incomeType') || 'IRREGULIER'),
+        savingFrequency: String(fd.get('savingFrequency') || 'JOURNALIERE'),
+        currencyCode: String(fd.get('currencyCode') || 'FCFA'),
+        estimatedMonthlyIncome: inc > 0 ? inc : null,
+        hasCompletedOnboarding: true
+      };
+      ui.simFreq = state.profile.savingFrequency;
+      saveState();
+      showToast('Profil créé avec succès');
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const inc = Number(fd.get('estimatedMonthlyIncome'));
+      state.profile = {
+        ...state.profile,
+        displayName: String(fd.get('displayName') || '').trim(),
+        status: String(fd.get('status')),
+        incomeType: String(fd.get('incomeType')),
+        savingFrequency: String(fd.get('savingFrequency')),
+        estimatedMonthlyIncome: inc > 0 ? inc : null,
+        currencyCode: String(fd.get('currencyCode') || 'FCFA').trim() || 'FCFA',
+        numberFormat: String(fd.get('numberFormat') || 'ESPACE'),
+        themeMode: String(fd.get('themeMode') || 'SYSTEME'),
+        hasCompletedOnboarding: true
+      };
+      saveState();
+      showToast('Paramètres enregistrés');
+    }
+
+    // Objectifs
+    function openGoalModal(id = null) {
+      const item = id ? state.goals.find(g => Number(g.id) === Number(id)) : null;
+      ui.modal = { type: 'goal', item };
+      render();
+    }
+    function submitGoalModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const isPrimary = fd.get('isPrimary') === 'on';
+      if (isPrimary) state.goals.forEach(g => g.isPrimary = false);
+      const obj = {
+        id: id || nextId(state.goals),
+        title: String(fd.get('title')).trim(),
+        targetAmount: Math.max(1, Number(fd.get('targetAmount'))),
+        category: String(fd.get('category') || 'Personnel').trim(),
+        startDate: String(fd.get('startDate') || todayISO()),
+        deadline: fd.get('hasDeadline') === 'on' ? String(fd.get('deadline') || '') || null : null,
+        priority: String(fd.get('priority') || 'MOYENNE'),
+        note: String(fd.get('note') || '').trim(),
+        isPrimary
+      };
+      if (id) state.goals = state.goals.map(g => Number(g.id) === Number(id) ? obj : g);
+      else state.goals.push(obj);
+      ui.modal = null;
+      saveState();
+      showToast(id ? 'Objectif mis à jour' : 'Objectif ajouté');
+    }
+    function setPrimaryGoal(id) {
+      state.goals.forEach(g => g.isPrimary = Number(g.id) === Number(id));
+      saveState();
+      showToast('Objectif principal mis à jour');
+    }
+    function deleteGoal(id) {
+      if (!confirm('Supprimer cet objectif ? Les versements et tâches liés seront conservés.')) return;
+      state.goals = state.goals.filter(g => Number(g.id) !== Number(id));
+      state.deposits.forEach(d => { if (Number(d.goalId) === Number(id)) d.goalId = null; });
+      state.tasks.forEach(t => { if (Number(t.goalId) === Number(id)) t.goalId = null; });
+      saveState();
+      showToast('Objectif supprimé');
+    }
+
+    // Versements
+    function openDepositModal(id = null) {
+      const item = id ? state.deposits.find(d => Number(d.id) === Number(id)) : null;
+      ui.modal = { type: 'deposit', item };
+      render();
+    }
+    function submitDepositModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const gid = String(fd.get('goalId') || '');
+      const obj = {
+        id: id || nextId(state.deposits),
+        goalId: gid ? Number(gid) : null,
+        amount: Math.max(1, Number(fd.get('amount'))),
+        date: String(fd.get('date') || todayISO()),
+        source: String(fd.get('source') || 'AUTRE'),
+        note: String(fd.get('note') || '').trim()
+      };
+      if (id) state.deposits = state.deposits.map(d => Number(d.id) === Number(id) ? obj : d);
+      else state.deposits.push(obj);
+      ui.modal = null;
+      saveState();
+      showToast(id ? 'Versement modifié' : 'Versement enregistré');
+    }
+    function deleteDeposit(id) {
+      state.deposits = state.deposits.filter(d => Number(d.id) !== Number(id));
+      saveState();
+      showToast('Versement supprimé');
+    }
+
+    // Tâches
+    function openTaskModal(id = null) {
+      const item = id ? state.tasks.find(t => Number(t.id) === Number(id)) : null;
+      ui.modal = { type: 'task', item };
+      render();
+    }
+    function submitTaskModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const gid = String(fd.get('goalId') || '');
+      const due = String(fd.get('dueDate') || '');
+      const obj = {
+        id: id || nextId(state.tasks),
+        goalId: gid ? Number(gid) : null,
+        title: String(fd.get('title')).trim(),
+        dueDate: due || null,
+        priority: String(fd.get('priority') || 'MOYENNE'),
+        status: String(fd.get('status') || 'A_FAIRE'),
+        note: String(fd.get('note') || '').trim()
+      };
+      if (id) state.tasks = state.tasks.map(t => Number(t.id) === Number(id) ? obj : t);
+      else state.tasks.push(obj);
+      ui.modal = null;
+      saveState();
+      showToast(id ? 'Tâche modifiée' : 'Tâche ajoutée');
+    }
+    function cycleTask(id) {
+      const t = state.tasks.find(x => Number(x.id) === Number(id));
+      if (!t) return;
+      t.status = t.status === 'A_FAIRE' ? 'EN_COURS' : (t.status === 'EN_COURS' ? 'TERMINE' : 'A_FAIRE');
+      saveState();
+      render();
+    }
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => Number(t.id) !== Number(id));
+      saveState();
+      showToast('Tâche supprimée');
+    }
+
+    // Sources de revenus
+    function openSourceModal(id = null) {
+      const item = id ? state.incomeSources.find(s => Number(s.id) === Number(id)) : null;
+      ui.modal = { type: 'source', item };
+      render();
+    }
+    function submitSourceModal(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = {
+        id: id || nextId(state.incomeSources),
+        name: String(fd.get('name')).trim(),
+        estimatedMonthlyAmount: Math.max(1, Number(fd.get('estimatedMonthlyAmount'))),
+        reliability: String(fd.get('reliability') || 'MOYENNE'),
+        note: String(fd.get('note') || '').trim()
+      };
+      if (id) state.incomeSources = state.incomeSources.map(s => Number(s.id) === Number(id) ? obj : s);
+      else state.incomeSources.push(obj);
+      ui.modal = null;
+      saveState();
+      showToast(id ? 'Source modifiée' : 'Source ajoutée');
+    }
+    function deleteSource(id) {
+      state.incomeSources = state.incomeSources.filter(s => Number(s.id) !== Number(id));
+      saveState();
+      showToast('Source supprimée');
+    }
+
+    // Démos & Reset
+    function loadCombinedDemo() {
+      state = buildCombinedDemo();
+      ui.tab = 'dashboard';
+      saveState();
+      showToast('3 scénarios de démonstration chargés');
+    }
+    function loadSingleDemo(idx) {
+      state = buildSingleDemo(idx);
+      ui.tab = 'dashboard';
+      saveState();
+      showToast('Scénario de démonstration chargé');
+    }
+    function resetAll() {
+      if (!confirm('Effacer toutes les données locales ? Exportez un JSON avant si nécessaire.')) return;
+      state = structuredClone(DEFAULT_STATE);
+      ui.tab = 'dashboard';
+      saveState();
+      showToast('Données réinitialisées');
+    }
+
+    // Export / Import JSON (compatible avec le schéma Android)
+    function exportJson() {
+      const payload = {
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: Date.now(),
+        profile: state.profile,
+        goals: state.goals.map(g => ({
+          ...g,
+          startEpochDay: isoToEpochDay(g.startDate),
+          deadlineEpochDay: g.deadline ? isoToEpochDay(g.deadline) : null
+        })),
+        deposits: state.deposits.map(d => ({
+          ...d,
+          dateEpochDay: isoToEpochDay(d.date)
+        })),
+        tasks: state.tasks.map(t => ({
+          ...t,
+          dueEpochDay: t.dueDate ? isoToEpochDay(t.dueDate) : null
+        })),
+        incomeSources: state.incomeSources
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cap_objectifs_sauvegarde_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde JSON téléchargée');
+    }
+
+    function triggerImportJson() {
+      document.getElementById('jsonImportInput').click();
+    }
+
+    document.getElementById('jsonImportInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!data.profile) throw new Error('Profil manquant');
+          state = {
+            profile: { ...DEFAULT_STATE.profile, ...data.profile, hasCompletedOnboarding: true },
+            goals: (data.goals || []).map(g => ({
+              id: Number(g.id) || 0,
+              title: String(g.title || ''),
+              targetAmount: Number(g.targetAmount) || 0,
+              startDate: g.startDate || (g.startEpochDay != null ? epochDayToISO(g.startEpochDay) : todayISO()),
+              deadline: g.deadline || (g.deadlineEpochDay != null ? epochDayToISO(g.deadlineEpochDay) : null),
+              priority: g.priority || 'MOYENNE',
+              category: g.category || 'Personnel',
+              note: g.note || '',
+              isPrimary: !!g.isPrimary
+            })).filter(g => g.title),
+            deposits: (data.deposits || []).map(d => ({
+              id: Number(d.id) || 0,
+              goalId: d.goalId != null ? Number(d.goalId) : null,
+              amount: Number(d.amount) || 0,
+              date: d.date || (d.dateEpochDay != null ? epochDayToISO(d.dateEpochDay) : todayISO()),
+              source: d.source || 'AUTRE',
+              note: d.note || ''
+            })).filter(d => d.amount > 0),
+            tasks: (data.tasks || []).map(t => ({
+              id: Number(t.id) || 0,
+              goalId: t.goalId != null ? Number(t.goalId) : null,
+              title: String(t.title || ''),
+              dueDate: t.dueDate || (t.dueEpochDay != null ? epochDayToISO(t.dueEpochDay) : null),
+              priority: t.priority || 'MOYENNE',
+              status: t.status || 'A_FAIRE',
+              note: t.note || ''
+            })).filter(t => t.title),
+            incomeSources: (data.incomeSources || []).map(s => ({
+              id: Number(s.id) || 0,
+              name: String(s.name || ''),
+              estimatedMonthlyAmount: Number(s.estimatedMonthlyAmount) || 0,
+              reliability: s.reliability || 'MOYENNE',
+              note: s.note || ''
+            })).filter(s => s.name)
+          };
+          saveState();
+          ui.tab = 'dashboard';
+          showToast(`Import réussi (${state.goals.length} objectifs, ${state.deposits.length} versements)`);
+        } catch {
+          showToast('Fichier JSON invalide ou incompatible');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (state.profile.themeMode === 'SYSTEME') applyTheme();
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

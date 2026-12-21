@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Savings
 import androidx.compose.material.icons.rounded.TaskAlt
@@ -65,6 +66,7 @@ import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.SavingsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.TasksScreen
+import com.example.ui.screens.WebSitePreviewScreen
 import com.example.ui.theme.CapObjectifsTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -155,14 +157,19 @@ private fun CapObjectifsRoot(viewModel: MainViewModel) {
     var triggerGoalEditor by remember { mutableStateOf(false) }
     var triggerDepositEditor by remember { mutableStateOf(false) }
     var triggerTaskEditor by remember { mutableStateOf(false) }
+    var showWebSite by remember { mutableStateOf(true) }
 
     // Return to Dashboard when pressing back on secondary tabs
-    BackHandler(enabled = selectedTab != AppTab.DASHBOARD && uiState.profile.hasCompletedOnboarding) {
+    BackHandler(enabled = !showWebSite && selectedTab != AppTab.DASHBOARD && uiState.profile.hasCompletedOnboarding) {
         viewModel.selectTab(AppTab.DASHBOARD)
     }
 
     CapObjectifsTheme(darkTheme = isDarkTheme) {
         when {
+            showWebSite -> {
+                WebSitePreviewScreen(onSwitchToNative = { showWebSite = false })
+            }
+
             uiState.isLoading -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -187,6 +194,14 @@ private fun CapObjectifsRoot(viewModel: MainViewModel) {
                         snackbarHost = { SnackbarHost(snackbarHostState) },
                         containerColor = MaterialTheme.colorScheme.background,
                         contentWindowInsets = WindowInsets.safeDrawing,
+                        floatingActionButton = {
+                            androidx.compose.material3.ExtendedFloatingActionButton(
+                                onClick = { showWebSite = true },
+                                icon = { Icon(Icons.Rounded.Language, contentDescription = "Afficher le site web") },
+                                text = { Text("Site Web") },
+                                modifier = Modifier.testTag("switch_to_web_button")
+                            )
+                        },
                         bottomBar = {
                             if (!useRail) {
                                 NavigationBar(
