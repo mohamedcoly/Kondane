@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CapObjectifs</string>
+    <string name="nav_dashboard">Tableau</string>
+    <string name="nav_goals">Objectifs</string>
+    <string name="nav_savings">Épargne</string>
+    <string name="nav_tasks">Tâches</string>
+    <string name="nav_settings">Profil</string>
+</resources>

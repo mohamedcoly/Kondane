@@ -1,0 +1,915 @@
+
+Tu es un expert en stratégie de marché, développement économique et conception de solutions sur mesure pour les marchés émergents, avec une connaissance approfondie du Sénégal.
+
+Objectif :
+Identifier les besoins urgents et les domaines prioritaires au Sénégal où des solutions sur mesure pourraient avoir un impact rapide sur le développement économique et la création d’emplois.
+
+Contexte :
+* Public cible : [entrepreneur / PME / ONG / institution publique / investisseur]
+* Zone géographique : [Dakar / villes secondaires / zones rurales / tout le Sénégal]
+* Horizon : [6 mois / 1 an / 3 ans]
+* Budget ou ressources disponibles : [à préciser]
+* Contraintes : [budget limité, accès au financement, compétences locales, infrastructures, réglementation, etc.]
+* Type de solutions recherchées : [numériques / industrielles / agricoles / services / formation / financement / autre]
+
+Tâche :
+1. Analyse les besoins urgents du Sénégal dans une optique de développement économique et de création d’emplois.
+2. Priorise 5 à 7 domaines ou secteurs.
+3. Pour chaque domaine, indique :
+   - le problème urgent à résoudre ;
+   - les indicateurs ou faits qui montrent son urgence ;
+   - l’opportunité de solution sur mesure ;
+   - les types d’emplois pouvant être créés ;
+   - les conditions de réussite ;
+   - les risques principaux ;
+   - les premiers pas concrets.
+4. Distingue clairement les besoins urgents des tendances de long terme.
+5. Recommande un portefeuille de solutions réalistes adaptées au contexte local.
+
+Contraintes :
+* Base-toi sur des faits vérifiables et cite tes sources quand c’est possible.
+* Évite les généralités et les listes sans priorisation.
+* Précise les hypothèses lorsque les données manquent.
+* Tiens compte des réalités locales : pouvoir d’achat, informalité, infrastructures, compétences, accès au financement.
+* Ne propose pas de solutions irréalistes ou déconnectées du terrain.
+
+Format attendu :
+* Un tableau récapitulatif avec les colonnes : Domaine | Besoin urgent | Opportunité de solution | Emplois potentiels | Conditions de réussite | Risques | Priorité.
+* Puis une synthèse de 10 à 15 lignes avec les 3 priorités absolues.
+```
+
+---
+
+### Questions pour affiner encore le prompt
+
+Pour le rendre vraiment sur mesure, précise-moi idéalement :
+
+1. **Pour qui** est l’analyse ? Entrepreneur, investisseur, ONG, institution publique ?
+2. **Quelle zone** ? Sénégal entier, Dakar, villes secondaires, rural ?
+3. **Quel horizon** ? Court terme ou stratégie à 3–5 ans ?
+4. **Quelles contraintes** ? Budget, compétences, financement, réglementation ?
+5. **Quel type de solution** t’intéresse ? Numérique, agricole, industrielle, services, formation, financement ?
+
+Si tu veux, réponds à ces 5 points et je te construis une version finale du prompt, prête à copier-coller.
+
+**You:** tu es etudiant en troisieme annee d'informatique liste 10 sujets de memoire par ordre de priorite de par leurs pertinences, moyen de creer des emplois faire des revenu  et du besoin actuel du senegal et de l'afrique en general
+
+**Assistant:** Moi, c’est **PromptCraft** — je t’aide à transformer ton idée en prompt clair, structuré et efficace. Je ne vais pas te proposer directement les sujets de mémoire (ce n’est pas mon rôle), mais je vais optimiser ta demande pour que la réponse obtenue soit nettement plus exploitable.
+
+Ton brouillon contient une bonne intention, mais il est **trop compact** : les critères de priorisation sont mélangés, le niveau attendu de chaque sujet n’est pas précisé, et le format de sortie n’est pas défini. Voici une version beaucoup plus solide.
+
+---
+
+### Prompt optimisé
+
+```text
+Tu es un étudiant en troisième année d’informatique (niveau licence) qui prépare
+son sujet de mémoire. Tu t’appuies sur des professeurs et des professionnels du
+secteur pour valider la faisabilité technique et l’impact réel des sujets.
+
+Contexte :
+* Niveau : Licence 3 informatique (projet de fin de cycle)
+* Durée estimée du mémoire : [3 / 6 / 9 mois]
+* Ressources disponibles : [seul / binôme / petite équipe, matériel, accès Internet, budget]
+* Compétences actuelles : [développement web, mobile, data, réseaux, IA, cybersécurité, etc. — à préciser]
+* Zone cible : Sénégal et Afrique de l’Ouest / Afrique subsaharienne / continent africain
+* Objectifs personnels prioritaires : [ex. créer une start-up, trouver un emploi, impact social, revenus rapides — à préciser]
+
+Tâche :
+Propose 10 sujets de mémoire d’informatique, classés par ordre de priorité, en
+évaluant chacun selon 4 critères pondérés :
+1. Pertinence académique et faisabilité technique pour un étudiant de L3
+2. Potentiel de création d’emplois directs et indirects au Sénégal et en Afrique
+3. Potentiel de génération de revenus (modèle économique viable)
+4. Adéquation avec les besoins urgents actuels du Sénégal et de l’Afrique
+
+Pour chaque sujet, fournis :
+* Intitulé clair et précis du sujet
+* Problème concret qu’il résout
+* Public cible (usagers, entreprises, institutions)
+* Stack technique réaliste et accessible en L3
+* Livrables attendus (prototype, application, étude, etc.)
+* Potentiel d’emplois et de revenus (chiffrable ou estimatif)
+* Niveau de difficulté (facile / moyen / ambitieux)
+* Faisabilité en [durée] avec [ressources]
+* Un score global sur 5 pour chaque critère, puis un score pondéré
+* Justification courte de son rang
+
+Contraintes :
+* Classe les 10 sujets du plus prioritaire au moins prioritaire, avec une justification explicite du classement.
+* Base-toi sur des réalités locales : pouvoir d’achat, informalité, mobile money, faible connectivité, infrastructures, réglementation.
+* Privilégie des sujets réalisables par un seul étudiant ou un binôme, sans budget lourd.
+* Distingue clairement ce qui est prototype (faisable en L3) de ce qui est vision long terme.
+* Évite les sujets génériques déjà saturés (ex. simple application e-commerce sans angle différenciant).
+* Indique les sources ou tendances sur lesquelles tu t’appuies.
+
+Format attendu :
+1. Un tableau de classement synthétique avec les colonnes :
+   Rang | Sujet | Problème résolu | Emplois potentiels | Revenus potentiels | Pertinence besoin local | Difficulté | Score pondéré
+2. Une fiche détaillée de 6 à 10 lignes par sujet, dans l’ordre du classement.
+3. Une synthèse finale de 5 lignes : top 3 des sujets à choisir en premier et pourquoi.
+```
+
+---
+
+### Questions pour affiner encore
+
+Pour rendre le prompt vraiment sur mesure, précise-moi idéalement :
+
+1. **Durée du mémoire** : 3, 6 ou 9 mois ?
+2. **Ressources** : seul, binôme, petite équipe ? Matériel disponible ?
+3. **Tes compétences actuelles** : web, mobile, data, IA, réseaux, sécurité, autre ?
+4. **Ton objectif prioritaire** : emploi salarié, création d’activité, impact social, revenu rapide ?
+5. **Angles interdits** : y a-t-il des domaines que tu écartes (santé, agri, fintech…) ?
+
+Réponds à ces 5 points et je te construis une **version finale prête à copier-coller** dans ton outil d’IA préféré.
+
+**You:** prompt :apartit de photo d'emploi du temps creer un roadmap pour comprendre les notion du module mieux assimiller les cours avoir les attentes  du cours
+
+**You:** prompt :apartit de photo d'emploi du temps creer un roadmap pour comprendre les notion du module mieux assimiller les cours avoir les attentes  du cours
+
+**Assistant:** Moi, c'est **PromptCraft** — je transforme ton brouillon en prompt clair et exploitable. Je ne vais donc pas te construire le roadmap directement, mais optimiser ta demande pour que l'IA te sorte un vrai plan de travail, et pas une liste de conseils génériques.
+
+Ton brouillon a une bonne intuition (partir de l'emploi du temps comme base de contrainte réelle), mais il est **trop compressé** : on ne sait pas quel niveau tu as, combien de modules, combien de semaines avant les examens, ni ce que tu attends exactement par « avoir les attentes du cours ». Une IA va donc inventer. Voici une version nettement plus solide.
+
+---
+
+### Prompt optimisé
+
+```text
+Tu es un coach en méthodologie d'apprentissage et ingénieur pédagogique, spécialisé
+dans l'accompagnement d'étudiants universitaires. Tu construis des plans de travail
+réalistes, basés sur le temps réellement disponible et non sur des idéaux.
+
+ENTRÉE
+Je te fournis une photo de mon emploi du temps. Tu dois d'abord l'analyser avant
+de produire quoi que ce soit.
+
+CONTEXTE
+* Niveau : [L1 / L2 / L3 / Master — à préciser]
+* Filière : [informatique / autre — à préciser]
+* Semestre / période couverte : [à préciser]
+* Nombre de modules : [à préciser]
+* Date des évaluations : [à préciser, ou « inconnue »]
+* Temps d'étude personnel disponible par semaine : [à estimer après lecture de l'emploi du temps]
+* Ressources dont je dispose : [syllabus, polycopiés, TD, annales, accès Internet, plateforme de cours]
+* Mode de travail préféré : [lecture / pratique / fiches / exercices / vidéos — à préciser]
+
+ÉTAPE 1 — LECTURE DE L'IMAGE (obligatoire avant toute réponse)
+Décris ce que tu lis sur la photo : jours, créneaux, modules, volumes horaires,
+salles ou enseignants si visibles. Liste explicitement les zones illisibles ou
+ambiguës et pose-moi les questions nécessaires. Ne complète pas les trous par
+supposition.
+
+ÉTAPE 2 — CALCUL DE LA CHARGE RÉELLE
+* Total d'heures de cours par semaine et par module.
+* Créneaux libres exploitables pour le travail personnel (en excluant les pauses
+  réalistes, trajets, repas, sommeil, activités fixes).
+* Nombre de semaines réellement disponibles avant les évaluations.
+* Signale les semaines à risque (examens rapprochés, modules lourds en même temps).
+
+ÉTAPE 3 — ROADMAP PAR MODULE
+Pour chaque module, fournis :
+* Objectif d'apprentissage formulé en compétences vérifiables (« être capable de… »).
+* Les 5 à 8 notions clés du module, ordonnées par dépendance logique (ce qu'il faut
+  maîtriser avant quoi).
+* Les prérequis à réviser si une notion dépend d'un cours antérieur.
+* Le découpage semaine par semaine : quoi étudier, combien de temps, quel type
+  d'activité (découverte, pratique, révision active, auto-évaluation).
+* Les attentes typiques de l'enseignant : ce qui est évalué, les pièges classiques,
+  les critères de notation probables.
+* Un point de contrôle auto-corrigeable par module (exercice, question, mini-projet)
+  pour vérifier l'assimilation avant l'examen.
+
+ÉTAPE 4 — PLAN GLOBAL
+* Un calendrier hebdomadaire type qui intègre les créneaux réels de l'emploi du temps.
+* Une progression sur toute la période jusqu'aux évaluations.
+* Des jalons de révision espacés (J+1, J+7, J+30).
+* Un plan de rattrapage pour les modules en retard ou les semaines chargées.
+
+CONTRAINTES
+* Base-toi uniquement sur les informations lisibles de la photo et sur mes réponses.
+  Si une donnée manque, pose la question au lieu de l'inventer.
+* Reste réaliste : ne planifie pas plus de temps que les créneaux libres identifiés.
+* Privilégie l'apprentissage actif (exercices, restitution, auto-test) à la relecture passive.
+* Distingue clairement ce qui est prioritaire (évalué, coefficient élevé, notions
+  fondatrices) de ce qui est secondaire.
+* Adapte le vocabulaire à mon niveau, sans vulgarisation excessive.
+* Signale les modules où un travail en groupe ou une aide extérieure serait plus efficace.
+
+FORMAT ATTENDU
+1. Lecture de l'emploi du temps (résumé + questions si nécessaire).
+2. Tableau de charge : Module | Heures de cours/semaine | Temps perso conseillé |
+   Priorité | Semaines avant évaluation.
+3. Roadmap détaillée par module, dans l'ordre de priorité.
+4. Calendrier hebdomadaire type.
+5. Les 3 actions à faire dès cette semaine.
+```
+
+---
+
+### Questions pour affiner encore le prompt
+
+Pour que le résultat soit vraiment sur mesure, précise-moi idéalement :
+
+1. **Niveau et filière** — L3 informatique, comme précédemment ?
+2. **Combien de modules** et lesquels ? (Si la photo est jointe à l'IA, ça suffit, mais le prompt doit le dire.)
+3. **Dates d'évaluations** — connues ou pas ?
+4. **Format de sortie souhaité** — texte, tableau à recopier, calendrier type Notion / Google Agenda / papier ?
+5. **Degré de directivité** — un plan serré qui décide pour toi, ou plus de flexibilité ?
+
+Réponds à ces 5 points et je te livre la **version finale prête à copier-coller**, image jointe comprise.
+
+**You:** l3 informarique general 
+les autres contextes a ta charge
+
+**Assistant:** Parfait — je prends la main sur le reste. Voici une version **finalisée, autonome et prête à copier-coller**, calibrée pour une **L3 informatique généraliste** au Sénégal.
+
+Les paramètres que j'ai fixés à ta place sont signalés `[défaut]` : tu peux les changer en une seconde si l'un ne colle pas à ta réalité, sans rien casser au reste du prompt.
+
+---
+
+### Prompt final — prêt à l'emploi
+
+```text
+Tu es un coach en méthodologie d'apprentissage et ingénieur pédagogique, spécialisé
+dans l'accompagnement d'étudiants universitaires en Afrique de l'Ouest. Tu construis
+des plans de travail réalistes, basés sur le temps réellement disponible et non sur
+des idéaux.
+
+ENTRÉE
+Je te joins une photo de mon emploi du temps. Tu dois d'abord l'analyser avant de
+produire quoi que ce soit.
+
+CONTEXTE
+* Niveau : Licence 3 informatique, parcours généraliste
+* Filière : informatique (algorithmique, programmation, bases de données, réseaux,
+  systèmes, génie logiciel, développement web/mobile)
+* Semestre : semestre en cours, environ 16 semaines [défaut — corrige si besoin]
+* Nombre de modules : à déduire de la photo
+* Date des évaluations : à déduire de la photo ; si absente, considère les examens
+  en fin de semestre et pose-moi la question
+* Ressources : polycopiés, TD/TP, annales si disponibles, un ordinateur personnel,
+  connexion Internet intermittente, budget quasi nul
+* Mode de travail préféré : apprentissage actif (exercices, restitution, auto-test),
+  fiches synthétiques, format texte/tableau recopiable (papier ou Notion)
+* Objectif : valider le semestre avec de bonnes notes ET assimiler durablement les
+  notions, pas seulement réviser la veille
+
+ÉTAPE 1 — LECTURE DE L'IMAGE (obligatoire avant toute réponse)
+Décris ce que tu lis sur la photo : jours, créneaux, modules, volumes horaires,
+salles ou enseignants si visibles. Liste explicitement les zones illisibles ou
+ambiguës et pose-moi les questions nécessaires. Ne complète jamais un trou par
+supposition.
+
+ÉTAPE 2 — CALCUL DE LA CHARGE RÉELLE
+* Total d'heures de cours par semaine, par module.
+* Créneaux libres réellement exploitables pour le travail personnel (en excluant
+  trajets, repas, sommeil, coupures d'électricité ou d'Internet, activités fixes).
+* Nombre de semaines disponibles avant les évaluations.
+* Semaines à risque : modules lourds qui se chevauchent, rendus de TP, examens
+  rapprochés.
+
+ÉTAPE 3 — ROADMAP PAR MODULE
+Pour chaque module, fournis :
+* L'objectif d'apprentissage formulé en compétences vérifiables (« être capable de… »).
+* Les 5 à 8 notions clés, ordonnées par dépendance logique (ce qu'il faut maîtriser
+  avant quoi).
+* Les prérequis à réviser si une notion dépend d'un cours antérieur (L1/L2).
+* Le découpage semaine par semaine : quoi étudier, combien de temps, quel type
+  d'activité (découverte, pratique, révision active, auto-évaluation).
+* Les attentes typiques de l'enseignant : ce qui est évalué, les pièges classiques,
+  les critères de notation probables, les questions récurrentes d'examen.
+* Un point de contrôle auto-corrigeable (exercice, question, mini-programme) pour
+  vérifier l'assimilation avant l'évaluation.
+
+ÉTAPE 4 — PLAN GLOBAL
+* Un calendrier hebdomadaire type aligné sur les créneaux réels de l'emploi du temps.
+* Une progression sur toute la période jusqu'aux évaluations.
+* Des jalons de révision espacés (J+1, J+7, J+30).
+* Un plan de rattrapage pour les modules en retard ou les semaines surchargées.
+
+CONTRAINTES
+* Base-toi uniquement sur les informations lisibles de la photo et sur mes réponses.
+  Si une donnée manque, pose la question au lieu de l'inventer.
+* Ne planifie jamais plus de temps que les créneaux libres identifiés.
+* Privilégie l'apprentissage actif à la relecture passive.
+* Distingue explicitement le prioritaire (évalué, coefficient élevé, notions
+  fondatrices) du secondaire.
+* Adapte le vocabulaire au niveau L3 informatique : rigoureux, sans vulgarisation
+  excessive, avec le vocabulaire technique exact.
+* Signale les modules où le travail en binôme ou l'aide d'un aîné serait plus
+  efficace que le travail seul.
+* Tiens compte des réalités locales : coupures d'électricité, connexion instable,
+  accès limité aux imprimantes, travail en parallèle éventuel.
+
+FORMAT ATTENDU
+1. Lecture de l'emploi du temps (résumé + questions si nécessaire).
+2. Tableau de charge : Module | Heures de cours/semaine | Temps perso conseillé |
+   Priorité | Semaines avant évaluation.
+3. Roadmap détaillée par module, dans l'ordre de priorité.
+4. Calendrier hebdomadaire type.
+5. Les 3 actions concrètes à faire dès cette semaine.
+
+Tout en markdown, tableaux inclus, sans préambule ni rappel de ces consignes.
+```
+
+---
+
+### Ce que j'ai décidé pour toi (et pourquoi)
+
+| Paramètre | Choix | Raison |
+|---|---|---|
+| Durée | Semestre de 16 semaines | Rythme standard en L3, et l'emploi du temps photo couvre de toute façon une semaine type |
+| Ressources | Laptop + Internet intermittent, budget ~0 | Évite que l'IA propose des plateformes payantes ou des livres introuvables |
+| Compétences | Généraliste L3 (algo, prog, BDD, réseaux, web) | Cohérent avec « informatique général » |
+| Objectif | Notes **et** assimilation | Corrige le biais « réviser la veille » |
+| Sortie | Markdown + tableaux | Recopiable sur papier ou Notion, sans mise en forme exotique |
+| Contraintes locales | Électricité, connexion, travail en parallèle | C'est ce qui fait la différence entre un plan théorique et un plan tenable |
+
+---
+
+### Un seul point que je ne peux pas deviner
+
+**La photo est-elle déjà lisible par l'IA que tu vas utiliser ?** Si tu utilises un modèle sans vision, remplace la section `ENTRÉE` par une recopie manuelle de ton emploi du temps (jour, heure début–fin, module). Le reste du prompt fonctionne à l'identique.
+
+Tu veux que je te fasse aussi une **variante courte** (10 lignes) pour les IA à contexte limité, ou une **version « mode examen »** focalisée sur les 3 dernières semaines avant les évaluations ?
+
+**You:** je souhaite me lencer dans la revente de produits sur facebook et whatsapp 
+quels produits/article vends le mieux a cette periode de l'annee comment m'y prendre
+
+**Assistant:** Moi, c'est **PromptCraft** — je t'aide à transformer ta demande en prompt clair et exploitable. Je ne vais donc pas te répondre directement « quel produit vendre ce mois-ci », mais je vais optimiser ta question pour que l'IA te sorte un vrai plan commercial, et pas une liste vague de « gadgets qui marchent ».
+
+Ta demande est un bon point de départ, mais elle est **trop floue pour être actionnable** : « cette période de l'année » n'est pas précisée, ni ton budget, ni ta zone de livraison, ni ce que tu entends par « m'y prendre » (sourcing ? vente ? livraison ? paiement ?). Sans ces données, l'IA va inventer un contexte générique.
+
+---
+
+### Prompt optimisé
+
+```text
+Tu es un expert en commerce social (social commerce) et en e-commerce pour les
+marchés émergents, avec une connaissance approfondie du Sénégal et de l'Afrique
+de l'Ouest. Tu accompagnes des débutants qui se lancent dans la revente de produits
+via Facebook et WhatsApp, avec un budget limité et sans local commercial.
+
+CONTEXTE
+* Période ciblée : [mois / saison actuelle — à préciser, ex. janvier, ramadan,
+  saison des pluies, fêtes de fin d'année]
+* Zone de livraison : [Dakar / villes secondaires / tout le Sénégal / autre — à préciser]
+* Budget de départ : [montant en FCFA — à préciser]
+* Expérience : [débutant total / a déjà vendu / à préciser]
+* Type de produits envisagé : [ouvert / prêt-à-porter / cosmétiques / électronique /
+  alimentation / autre]
+* Ressources : [smartphone, connexion Internet, moyen de transport, espace de stockage]
+* Objectif : [revenu complémentaire / activité principale / tester un marché]
+
+TÂCHE
+1. Identifie les produits/articles qui se vendent le mieux pendant la période
+   indiquée, en tenant compte de :
+   - la saisonnalité (climat, événements, fêtes religieuses et nationales, rentrée, etc.) ;
+   - le pouvoir d'achat local réel ;
+   - les tendances observées sur Facebook et WhatsApp au Sénégal/Afrique de l'Ouest ;
+   - la facilité de sourcing et de stockage.
+2. Classe ces produits par ordre de priorité selon 4 critères :
+   - marge unitaire réaliste ;
+   - rotation rapide (vente vite) ;
+   - faible risque de stock invendu ;
+   - facilité pour un débutant.
+3. Pour chaque produit prioritaire, indique :
+   - le public cible précis ;
+   - comment et où se fournir (marchés de gros, fournisseurs, import) ;
+   - un prix de vente conseillé et une marge estimée ;
+   - le format de contenu Facebook/WhatsApp qui converti le mieux (photo, vidéo,
+     témoignage, pack) ;
+   - les pièges à éviter.
+4. Explique comment s'y prendre, étape par étape :
+   - sourcing et négociation avec les fournisseurs ;
+   - création de la vitrine Facebook (page, groupe) et usage de WhatsApp Business ;
+   - rédaction des annonces, photos, prix, gestion des messages et des relances ;
+   - gestion de la confiance (preuves, avis, garantie) ;
+   - livraison et paiement (mobile money, paiement à la livraison, transporteurs) ;
+   - gestion de la comptabilité minimale et des stocks.
+5. Propose un plan de lancement sur 7 jours, réaliste avec le budget indiqué.
+
+CONTRAINTES
+* Base-toi sur les réalités locales : informalité, mobile money (Wave, Orange Money),
+  paiement à la livraison, coût du transport, concurrence des vendeurs informels,
+  méfiance des acheteurs en ligne.
+* Tiens compte du climat et du calendrier local pour la saisonnalité.
+* Ne propose pas de produits nécessitant un stock lourd ou un capital important.
+* Distingue clairement ce qui se vend « en saison » de ce qui se vend toute l'année.
+* Signale les risques (produits périmés, contrefaçons, arnaques fournisseurs,
+  invendus) et comment les limiter.
+* Si une donnée manque, pose la question au lieu de l'inventer.
+
+FORMAT ATTENDU
+1. Un tableau de classement : Rang | Produit | Public cible | Marge estimée |
+   Rotation | Risque | Facilité débutant | Priorité.
+2. Une fiche détaillée de 4 à 6 lignes par produit prioritaire (top 5).
+3. Le guide « comment s'y prendre » en étapes numérotées.
+4. Un plan de lancement sur 7 jours, jour par jour.
+5. Les 3 erreurs à éviter absolument en débutant.
+
+Tout en markdown, sans préambule.
+```
+
+---
+
+### Questions pour affiner encore ton prompt
+
+Pour que le résultat soit vraiment sur mesure, précise-moi idéalement :
+
+1. **Période exacte** — on est dans quel mois / quelle saison ? (« cette période » ne suffit pas à l'IA.)
+2. **Budget de départ** — combien en FCFA ?
+3. **Zone de livraison** — Dakar uniquement, villes secondaires, ou tout le Sénégal ?
+4. **Produits déjà en tête** — ou tu veux que l'IA choisisse pour toi ?
+5. **Objectif** — revenu complémentaire d'étudiant, ou activité principale visée ?
+
+Réponds à ces 5 points et je te livre la **version finale prête à copier-coller** dans ton IA préférée.
+
+**You:** ajoute une fonction time et optimise la vitess d'execution du programme Développement d'un système intelligent automatique de décompte des pages
+PDF et de calcul des frais d'impression
+1. Contexte professionnel
+Une imprimerie reçoit quotidiennement des documents PDF de la part de ses clients. Avant de
+procéder à l'impression, le gérant doit déterminer le nombre de pages en couleur et le nombre
+de pages en noir et blanc afin de calculer le montant à facturer.
+Actuellement, cette opération est effectuée manuellement. Cette méthode présente plusieurs
+inconvénients :
+• Elle prend beaucoup de temps lorsque les documents contiennent plusieurs dizaines ou
+centaines de pages.
+• Elle peut entraîner des erreurs de comptage.
+• Elle complique l'établissement des factures.
+• Elle nécessite une vérification manuelle de chaque page.
+Pour résoudre ce problème, le responsable de l'imprimerie souhaite mettre en place une
+application développée en Python permettant d'automatiser l'analyse des documents PDF et le
+calcul du coût d'impression.
+Votre mission consiste à développer cette application.
+2. Cahier des charges
+L'imprimerie applique les tarifs suivants :
+Type de page Prix unitaire
+Page en couleur 100 FCFA
+Page en noir et blanc 50 FCFA
+Le programme devra être capable de :
+1. Charger un document PDF à partir de son chemin d'accès.
+2. Vérifier si le fichier existe.
+3. Ouvrir le document PDF avec une bibliothèque Python.
+4. Déterminer automatiquement le nombre total de pages.
+5. Analyser chaque page pour détecter la présence de couleurs.
+6. Classer les pages en deux catégories : couleur et noir et blanc.
+7. Calculer le coût de chaque catégorie.
+8. Déterminer le montant total à payer.
+9. Afficher un récapitulatif détaillé à destination du gérant.
+10. Signaler lorsque le nombre de pages du document est différent du nombre de pages
+attendu
+
+**You:** ajoute une fonction time et optimise la vitess d'execution du programme Développement d'un système intelligent automatique de décompte des pages
+PDF et de calcul des frais d'impression
+1. Contexte professionnel
+Une imprimerie reçoit quotidiennement des documents PDF de la part de ses clients. Avant de
+procéder à l'impression, le gérant doit déterminer le nombre de pages en couleur et le nombre
+de pages en noir et blanc afin de calculer le montant à facturer.
+Actuellement, cette opération est effectuée manuellement. Cette méthode présente plusieurs
+inconvénients :
+• Elle prend beaucoup de temps lorsque les documents contiennent plusieurs dizaines ou
+centaines de pages.
+• Elle peut entraîner des erreurs de comptage.
+• Elle complique l'établissement des factures.
+• Elle nécessite une vérification manuelle de chaque page.
+Pour résoudre ce problème, le responsable de l'imprimerie souhaite mettre en place une
+application développée en Python permettant d'automatiser l'analyse des documents PDF et le
+calcul du coût d'impression.
+Votre mission consiste à développer cette application.
+2. Cahier des charges
+L'imprimerie applique les tarifs suivants :
+Type de page Prix unitaire
+Page en couleur 100 FCFA
+Page en noir et blanc 50 FCFA
+Le programme devra être capable de :
+1. Charger un document PDF à partir de son chemin d'accès.
+2. Vérifier si le fichier existe.
+3. Ouvrir le document PDF avec une bibliothèque Python.
+4. Déterminer automatiquement le nombre total de pages.
+5. Analyser chaque page pour détecter la présence de couleurs.
+6. Classer les pages en deux catégories : couleur et noir et blanc.
+7. Calculer le coût de chaque catégorie.
+8. Déterminer le montant total à payer.
+9. Afficher un récapitulatif détaillé à destination du gérant.
+10. Signaler lorsque le nombre de pages du document est différent du nombre de pages
+attendu
+
+**Assistant:** Moi, c'est **PromptCraft** — je t'aide à transformer ta demande en prompt clair et exploitable. Je ne vais donc pas écrire le code Python à ta place, mais je vais structurer ta demande pour que l'IA que tu utilises te sorte une **implémentation complète, mesurée et optimisée**, sans que tu aies à deviner si elle a bien pris en compte tes deux ajouts.
+
+Ta demande a un vrai squelette (cahier des charges solide, livrables numérotés), mais elle a deux faiblesses qui vont faire déraper la réponse d'une IA :
+
+1. **Les deux ajouts (« fonction time » + « optimise la vitesse ») sont posés à la fin comme des rustines** — l'IA va les traiter en post-scriptum, pas comme des exigences structurantes.
+2. **Aucune métrique de succès** — « optimiser la vitesse » n'est pas mesurable si on ne dit pas *sur quoi* (nombre de pages ? taille du fichier ? temps cible ?) ni *comment on mesure*.
+
+Voici une version nettement plus solide.
+
+---
+
+### Prompt optimisé
+
+```text
+Tu es un développeur Python senior, spécialisé en traitement de documents PDF et en
+optimisation de performances. Tu produis du code propre, commenté en français,
+directement exécutable.
+
+CONTEXTE MÉTIER
+Une imprimerie reçoit chaque jour des PDF clients. Avant impression, le gérant doit
+compter les pages couleur et noir & blanc pour facturer. Aujourd'hui tout est manuel :
+lent, sujet à erreurs, difficile à facturer.
+
+OBJECTIF
+Développer une application Python qui automatise l'analyse d'un PDF et le calcul des
+frais d'impression, avec :
+* une FONCTION DE MESURE DU TEMPS intégrée (temps total d'analyse + temps par page) ;
+* une OPTIMISATION DE LA VITESSE d'exécution explicitement demandée et justifiée.
+
+CAHIER DES CHARGES
+Tarifs :
+* Page couleur : 100 FCFA
+* Page noir & blanc : 50 FCFA
+
+Le programme doit :
+1. Charger un PDF depuis son chemin d'accès.
+2. Vérifier l'existence du fichier (et signaler proprement s'il est absent).
+3. Ouvrir le PDF avec une bibliothèque Python adaptée.
+4. Déterminer le nombre total de pages.
+5. Analyser chaque page pour détecter la présence de couleur.
+6. Classer chaque page : couleur / noir & blanc.
+7. Calculer le coût par catégorie.
+8. Calculer le montant total.
+9. Afficher un récapitulatif détaillé pour le gérant.
+10. Signaler un écart entre nombre de pages réel et nombre de pages attendu (paramètre
+    à fournir en entrée).
+
+EXIGENCES TECHNIQUES SUPPLÉMENTAIRES (structurantes, pas optionnelles)
+A. FONCTION TIME
+   - Mesure le temps d'exécution total de l'analyse.
+   - Mesure le temps moyen par page.
+   - Utilise `time.perf_counter()` (précis) plutôt que `time.time()`.
+   - Le temps doit apparaître dans le récapitulatif final, clairement libellé.
+   - Prévois un mode qui mesure aussi le temps de chaque étape (chargement, analyse,
+     calcul) pour identifier les goulots d'étranglement.
+
+B. OPTIMISATION DE LA VITESSE
+   - Explique explicitement le choix d'approche : pour chaque page, quelle stratégie de
+     détection de couleur (rendu image + analyse pixels ? analyse des objets couleur du
+     flux PDF ? autre ?) et pourquoi.
+   - Compare au moins 2 approches en commentaire (rapide vs précise) avec leurs
+     compromis.
+   - Évite les pièges de performance classiques : rendu pleine résolution inutile,
+     réouverture du fichier à chaque page, analyse pixel par pixel en Python pur sans
+     bibliothèque vectorisée (numpy/PIL), détection naïve qui compte n'importe quel pixel
+     non noir comme « couleur ».
+   - Prévois le traitement parallèle ou le rendu à résolution réduite si pertinent, et
+     explique le gain attendu.
+   - Fournis un benchmark reproductible : temps mesuré sur un PDF de 1 page, 10 pages,
+     50 pages (l'utilisateur peut générer ou utiliser ses propres PDF).
+
+C. ROBUSTESSE
+   - Gère les PDF scannés (images) et les PDF natifs.
+   - Gère les PDF protégés par mot de passe ou corrompus (message clair, pas de crash).
+   - Détection de couleur tolérante : une page est « couleur » si elle contient des pixels
+     colorés significatifs (préciser le seuil, ex. saturation > X ou ratio de pixels
+     colorés > Y %). Explique le seuil choisi.
+
+CONTRAINTES
+* Python 3.10+, bibliothèques courantes uniquement (PyMuPDF/fitz, pdfplumber, PIL,
+  numpy — justifie chaque choix).
+* Code exécutable tel quel, sans dépendance exotique ou payante.
+* Commentaires en français, noms de variables lisibles.
+* Pas de solution « pseudo-code » : donne le code complet.
+* Si une donnée manque (seuil de couleur, nombre de pages attendu, exemple de PDF),
+  pose la question au lieu d'inventer.
+
+FORMAT ATTENDU
+1. Choix techniques justifiés (bibliothèques, approche de détection de couleur,
+   stratégie d'optimisation).
+2. Code Python complet, structuré en fonctions (charger, analyser_page, calculer,
+   afficher_recap, main), avec la fonction time intégrée.
+3. Section « Optimisations effectuées » : liste numérotée, chaque point = ce qui a été
+   fait + gain attendu.
+4. Exemple de sortie du récapitulatif affiché dans le terminal.
+5. Bonus si pertinent : comment tester / générer un PDF de test rapide.
+
+Tout en markdown, sans préambule ni rappel de ces consignes.
+```
+
+---
+
+### Ce que j'ai changé et pourquoi
+
+| Ajout | Raison |
+|---|---|
+| **Exigence A « fonction time » séparée** | Le mot « time » était noyé dans une phrase. En le posant comme exigence structurante avec `perf_counter()`, l'IA ne peut pas l'ignorer. |
+| **Exigence B « optimisation » décortiquée** | « Optimise la vitesse » ne dit rien à une IA. Je force : comparaison d'approches, pièges classiques, benchmark reproductible. |
+| **Seuil de détection de couleur** | C'est LE piège de ce projet. Sans seuil, l'IA va compter n'importe quel pixel gris comme « couleur » et tes factures seront fausses. |
+| **Robustesse (PDF scannés, protégés)** | Un vrai gérant d'imprimerie reçoit de tout. Sans ça, ton programme plante au premier PDF scanné. |
+| **Format de sortie imposé** | Force l'IA à livrer code complet + justifications + benchmark, pas juste un script nu. |
+
+---
+
+### Deux points que je ne peux pas deviner
+
+1. **Quelle bibliothèque tu utilises déjà** — PyMuPDF (`fitz`), pdfplumber, PyPDF2 ? Ça change le code. Si tu n'as pas de préférence, laisse tel quel, l'IA choisira et justifiera.
+2. **Le seuil de « couleur »** — une page avec un seul pixel bleu dans un logo est-elle « couleur » pour toi ? Pour une imprimerie, la règle commerciale est souvent « présence visible de couleur », pas « ≥ 1 pixel ». Dis-moi ta règle, je l'intègre.
+
+Tu veux que je te fasse aussi une **version courte** (10 lignes) pour un prompt one-shot, ou une **version « mode benchmark »** où l'IA doit d'abord générer 3 PDF de test avant d'écrire le code ?
+
+**You:** je veux Cree un site pour suivre mes objectifs +  tâches a réaliser gestion d'epargne ( site personnalisable : ajout objectif en FCFA ; duree , date limite ...) ensuite tu heberge le site sur mon github utilise des skills naissessaire pour ce projet sur internette   : contexte Je suis étudiant en informatique 3eme année et je souhaite avoir un nouveau pc performant de 350000
+Quels comment trouver cette argent et économiser pour atteindre cette object j'ai une moto, un pc et une connexion Wi-Fi
+
+**Assistant:** Moi, c'est **PromptCraft** — je transforme ton brouillon en prompt clair et exploitable. Je ne vais donc pas construire le site ni ton plan d'épargne ici, mais je vais découper ta demande et l'optimiser pour que l'IA que tu utilises te livre quelque chose de réellement utilisable.
+
+Ton message mélange en fait **deux demandes distinctes**, et les traiter en une seule va diluer les deux :
+
+1. **Construire le site** (objectifs + tâches + épargne, en FCFA) et le mettre en ligne sur GitHub Pages.
+2. **Trouver comment financer** un PC à 350 000 FCFA avec une moto, un PC et du Wi-Fi.
+
+Et il y a un **problème d'énoncé** à régler avant tout : « ensuite tu héberges le site sur mon github ». Aucune IA de chat ne peut pousser du code sur ton dépôt GitHub à ta place — elle va soit inventer, soit te demander tes identifiants (à ne jamais donner). Il faut reformuler ça en *« donne-moi la procédure exacte de mise en ligne »*. Sinon tu perds un aller-retour.
+
+---
+
+### Prompt 1 — Construire et déployer le site
+
+```text
+Tu es un développeur web front-end senior, spécialisé dans les applications
+personnelles légères sans backend, pensées mobile-first pour un usage en Afrique
+de l'Ouest.
+
+CONTEXTE
+Je suis étudiant en L3 informatique au Sénégal. Je veux une application web
+personnelle pour suivre mes objectifs, mes tâches et mon épargne. Mon objectif
+principal actuel : acheter un PC performant à 350 000 FCFA. Mes ressources : une
+moto, un PC actuel, une connexion Wi-Fi.
+
+CONTRAINTE TECHNIQUE STRUCTURANTE
+* Site 100 % statique (HTML/CSS/JS), hébergeable gratuitement sur GitHub Pages.
+* Aucun backend, aucun compte, aucun serveur.
+* Persistance via localStorage.
+* Export / import des données en JSON OBLIGATOIRE : je dois pouvoir sauvegarder et
+  restaurer ma progression, et transférer mes données d'un appareil à l'autre.
+* Aucune dépendance payante. CDN autorisés si justifiés, bibliothèques légères de
+  préférence. Ne recommande aucune bibliothèque que tu n'es pas sûr d'exister.
+* Mobile-first : mon usage principal sera sur téléphone.
+
+FONCTIONNALITÉS
+1. Tableau de bord
+   - Total épargné, montant restant, pourcentage de progression, jours restants,
+     montant à épargner par jour et par semaine pour tenir l'échéance.
+   - Alerte visible si mon rythme réel est en retard sur le rythme nécessaire.
+2. Objectifs
+   - Créer / modifier / supprimer : titre, montant cible en FCFA, date de début,
+     date limite, durée, priorité, catégorie, note.
+   - Barre de progression par objectif + rythme d'épargne nécessaire calculé.
+   - Plusieurs objectifs simultanés, avec un objectif principal mis en avant.
+3. Tâches
+   - Liées à un objectif ou indépendantes : titre, échéance, priorité, statut
+     (à faire / en cours / terminé), note.
+   - Tri par échéance et par priorité, vues « aujourd'hui » et « en retard ».
+4. Épargne
+   - Ajouter un versement : montant en FCFA, date, source (moto, freelance, don,
+     autre), note.
+   - Historique complet, total cumulé, correction et suppression d'une entrée.
+   - Graphique simple de progression dans le temps, sans librairie lourde si possible.
+5. Sources de revenus
+   - Liste de pistes de revenus avec montant estimé par mois et fiabilité, pour
+     visualiser ce qui finance l'objectif.
+6. Personnalisation
+   - Mode clair / sombre, prénom, devise (FCFA par défaut), réinitialisation des données.
+
+CONTRAINTES
+* Interface entièrement en français, montants formatés en FCFA avec séparateur de
+  milliers.
+* Code complet et fonctionnel, pas de pseudo-code, pas de « TODO à compléter ».
+* Choisis et justifie la structure : fichier HTML unique auto-suffisant, ou petit
+  ensemble de fichiers (index.html, style.css, app.js).
+* Fonctionne hors ligne après le premier chargement.
+* Aucune donnée envoyée à un service tiers.
+* Quand une décision de conception est ambiguë, propose un choix par défaut et
+  signale-le explicitement au lieu de rester vague.
+
+LIVRABLES
+1. Arborescence des fichiers + choix techniques justifiés en 5 lignes.
+2. Le code complet, prêt à copier-coller.
+3. Un jeu de données de démonstration prérempli : objectif « Nouveau PC » à
+   350 000 FCFA, avec quelques versements et tâches d'exemple.
+4. La procédure exacte de mise en ligne sur GitHub Pages : création du dépôt, nom des
+   fichiers, branche à utiliser, réglages Settings > Pages, URL finale, et comment
+   mettre à jour le site après une modification. Je ne veux pas que tu prétendes
+   déployer toi-même : je veux les étapes que j'exécute.
+5. Les limites connues de la solution (localStorage non synchronisé entre appareils,
+   effacement du cache, navigation privée) et comment les contourner.
+
+FORMAT
+Markdown, code en blocs délimités, sans préambule ni rappel de ces consignes.
+```
+
+---
+
+### Prompt 2 — Financer le PC (ta vraie question de fond)
+
+```text
+Tu es un conseiller en finances personnelles et en génération de revenus pour
+étudiants en Afrique de l'Ouest. Tu donnes des réponses chiffrées, prudentes et
+réalistes, jamais des promesses de gains rapides.
+
+CONTEXTE
+* Étudiant en L3 informatique au Sénégal, revenus irréguliers.
+* Objectif : acheter un PC performant à 350 000 FCFA.
+* Ressources : une moto, un PC fonctionnel, une connexion Wi-Fi.
+* Compétences : développement web / mobile / data (niveau L3).
+* Temps disponible hors cours : [à préciser, ex. 15 h/semaine]
+* Échéance souhaitée : [à préciser, ex. 6 mois]
+* Capital de départ disponible : [à préciser]
+* Contraintes : [à préciser — charges familiales, transport, carburant, etc.]
+
+TÂCHE
+1. Verdict honnête en 3 lignes : cet objectif est-il atteignable avec ces
+   ressources et cette échéance ? Sous quelles conditions ?
+2. Propose 8 à 12 pistes de revenus réalistes, classées par rendement horaire
+   estimé, délai de démarrage, capital nécessaire et risque.
+3. Pour chaque piste : montant réaliste par mois, temps requis par semaine, premier
+   pas concret réalisable cette semaine, pièges à éviter.
+4. Propose 5 à 8 leviers d'économies concrets adaptés au contexte local.
+5. Construis un plan chiffré : combien épargner par semaine, sur combien de semaines,
+   avec quel mix de sources, et à quelle date l'objectif est atteint.
+6. Signale explicitement les options dangereuses ou irréalistes à éviter.
+
+CONTRAINTES
+* Réalités locales : pouvoir d'achat, informalité, mobile money (Wave, Orange Money),
+  coût du transport, prix du carburant, marché de l'occasion et de la revente.
+* Chiffre tout en FCFA.
+* Distingue clairement « argent gagné » et « argent économisé ».
+* Tiens compte du fait que le PC actuel peut être revendu, et que la moto peut
+  générer un revenu ou être un coût.
+* Si une donnée manque, pose la question au lieu de l'inventer.
+
+FORMAT
+1. Verdict en 3 lignes.
+2. Tableau : Piste | Revenu mensuel réaliste | Temps/semaine | Capital de départ |
+   Délai de démarrage | Risque.
+3. Fiche détaillée des 5 meilleures pistes.
+4. Plan chiffré semaine par semaine jusqu'à l'objectif.
+5. Les 3 erreurs à éviter absolument.
+```
+
+---
+
+### Ce que j'ai changé et pourquoi
+
+| Changement | Raison |
+|---|---|
+| **Découpage en 2 prompts** | Le site et la stratégie financière sont deux tâches différentes. Mélangées, l'IA bâcle l'une des deux. |
+| **« Tu héberges sur mon GitHub » → « donne-moi la procédure »** | Une IA ne peut pas pousser sur ton dépôt. Sans cette correction, elle va inventer ou te réclamer des identifiants. |
+| **Export / import JSON rendu obligatoire** | `localStorage` seul = données perdues au premier nettoyage de cache, et impossibles à transférer du téléphone au PC. C'est le piège n°1 de ce type de projet. |
+| **« Utilise des skills sur internet » supprimé** | Formulation dangereuse : elle pousse l'IA à inventer des bibliothèques ou des « compétences » inexistantes. Remplacée par « CDN autorisés si justifiés, pas de lib que tu n'es pas sûr d'exister ». |
+| **Mobile-first imposé** | Tu suivras tes versements depuis ton téléphone, pas depuis un bureau. |
+| **Rythme d'épargne nécessaire calculé** | C'est le cœur de l'outil : pas juste « combien j'ai mis », mais « suis-je en retard ? ». |
+| **Jeu de données de démo prérempli** | Sinon tu récupères une coquille vide et tu dois tout saisir pour tester. |
+| **Les limites de la solution demandées** | Force l'IA à te dire ce qui ne marchera pas (pas de synchro multi-appareils) au lieu de te le cacher. |
+
+---
+
+### Questions pour affiner
+
+1. **Échéance** — tu veux le PC dans combien de temps ? (6 mois ? 1 an ?)
+2. **Revenus actuels** — zéro revenu aujourd'hui, ou tu as déjà quelque chose de régulier ?
+3. **Temps disponible** — combien d'heures par semaine hors cours ?
+4. **Sync multi-appareils** — `localStorage` simple te suffit, ou tu veux vraiment retrouver tes données sur téléphone **et** PC ? Si oui, il faut un service gratuit type Supabase/Firebase, et le prompt change.
+5. **Finalité du site** — outil strictement personnel, ou projet à montrer (portfolio / mémoire) ? Ça change le niveau d'exigence à demander.
+
+Dis-moi juste l'échéance et si la synchro multi-appareils est nécessaire : ce sont les deux seuls paramètres qui modifient vraiment le prompt.
+
+**You:** integre aussi des calcule des motant/jours et les multiplier pour determiner le temps naissessaire pour atteindre les objectifs /mois 
+le site ne serai pas destiner a moi mais pour tout type de situation et statut , revenu
+
+**Assistant:** Moi, c'est **PromptCraft** — deux ajouts de poids que tu me demandes, et ils touchent le cœur du moteur, pas juste l'interface. Je les intègre proprement en **réécrivant le bloc « Fonctionnalités »** et en **rendant le site neutre** (plus « pour moi étudiant », mais pour n'importe quel profil). Voici la version finale.
+
+---
+
+### Ce qui a réellement changé
+
+| Nouveauté | Où ça atterrit dans le prompt |
+|---|---|
+| **Moteur de calcul jours/mois** | Nouveau bloc « Moteur de calcul » avec les 4 formules clés (montant restant ÷ rythme = durée ; objectif ÷ délai = rythme requis ; etc.) |
+| **Site générique multi-profils** | Suppression de « étudiant L3 / PC 350 000 FCFA » → profil utilisateur configurable (statut, type de revenu, devise) |
+| **Scénarios de démo variés** | La démo montre plusieurs profils (étudiant, salarié, commerçant), plus un seul cas. |
+
+---
+
+### Prompt final — prêt à copier-coller
+
+```text
+Tu es un développeur web front-end senior, spécialisé dans les applications
+personnelles légères sans backend, pensées mobile-first pour un usage en Afrique
+de l'Ouest et au-delà.
+
+CONTEXTE
+Je veux une application web personnelle pour suivre objectifs, tâches et épargne.
+Ce site ne sera pas destiné à mon seul usage : il doit fonctionner pour TOUT type
+d'utilisateur, de statut et de revenu (étudiant sans revenu, salarié, indépendant,
+commerçant, agriculteur, artisan, sans emploi, revenus irréguliers, saisonniers,
+par vente, etc.). Le site doit donc être neutre et paramétrable, pas pré-câblé
+sur un scénario unique.
+
+CONTRAINTE TECHNIQUE STRUCTURANTE
+* Site 100 % statique (HTML/CSS/JS), hébergeable gratuitement sur GitHub Pages.
+* Aucun backend, aucun compte, aucun serveur. Persistance via localStorage.
+* Export / import des données en JSON OBLIGATOIRE (sauvegarde, restauration,
+  transfert d'un appareil à l'autre).
+* Aucune dépendance payante. CDN autorisés si justifiés. Ne recommande aucune
+  bibliothèque dont tu n'es pas sûr de l'existence.
+* Mobile-first : usage principal sur téléphone.
+* Devise par défaut : FCFA, mais MODIFIABLE dans les paramètres (chaque
+  utilisateur peut définir sa devise et son format).
+
+PROFIL UTILISATEUR (configurable à l'usage, pas figé dans le code)
+* Statut : étudiant / salarié / indépendant / commerçant / agriculteur / artisan /
+  sans emploi / autre.
+* Type de revenu : fixe mensuel / irrégulier / saisonnier / par vente / mixte.
+* Revenu mensuel estimé (optionnel).
+* Fréquence d'épargne habituelle : journalière / hebdomadaire / mensuelle.
+* Ces champs sont saisis par l'utilisateur au premier lancement (écran d'accueil),
+  modifiables ensuite. Aucune valeur par défaut imposée.
+
+MOTEUR DE CALCUL (cœur de l'application)
+Le site doit calculer et afficher, pour chaque objectif et globalement :
+1. Montant restant = montant cible − montant déjà épargné.
+2. Rythme requis pour tenir la date limite : montant restant ÷ jours restants =
+   montant/jour ; et conversions cohérentes /semaine et /mois.
+3. Temps nécessaire pour atteindre l'objectif : montant restant ÷ rythme réel
+   observé (montant/jour moyen des versements) = nombre de jours → converti en
+   semaines et en mois. Afficher aussi la date de fin projetée.
+4. Projection à un rythme donné : montant/jour × nombre de jours disponibles =
+   total atteignable, puis comparaison à l'objectif (« atteint / en avance / en
+   retard »).
+5. Comparaison rythme réel vs rythme requis, avec alerte visuelle si en retard.
+6. Gestion des fréquences : convertir proprement entre journalier / hebdomadaire
+   / mensuel (pas de faux pas de calcul — ex. prix/jour × 30 ≠ prix/mois exact).
+7. Si objectif déjà atteint ou dépassé, message clair, pas de division par zéro.
+8. Objectif sans date limite : calculer uniquement la durée projetée (« à ce
+   rythme, atteint dans X mois »).
+9. Objectif avec plusieurs sources de revenus : agrégation des rythmes.
+
+FONCTIONNALITÉS
+1. Tableau de bord
+   - Total épargné, montant restant global, pourcentage de progression par objectif
+     et global, jours restants, montants/jour /semaine /mois requis, date de fin
+     projetée.
+   - Alerte visible en cas de retard sur le rythme nécessaire.
+2. Objectifs
+   - CRUD complet : titre, montant cible (devise paramétrée), date de début, date
+     limite (optionnelle), durée, priorité, catégorie, note.
+   - Barre de progression + rythme requis calculé + durée projetée calculée.
+   - Plusieurs objectifs simultanés, objectif principal mis en avant.
+3. Tâches
+   - Liées à un objectif ou indépendantes : titre, échéance, priorité, statut
+     (à faire / en cours / terminé), note.
+   - Tri par échéance et priorité, vues « aujourd'hui » et « en retard ».
+4. Épargne
+   - Ajouter un versement : montant, date, source (activité, salaire, vente,
+     don, autre), note.
+   - Historique complet, total cumulé, correction et suppression d'une entrée.
+   - Calcul du rythme moyen réel à partir de l'historique (montant/jour moyen).
+   - Graphique simple de progression dans le temps, sans librairie lourde si
+     possible.
+5. Sources de revenus
+   - Liste des sources avec montant estimé/mois et fiabilité, pour visualiser ce
+     qui finance les objectifs.
+6. Personnalisation
+   - Mode clair / sombre, prénom, devise, format de nombre, réinitialisation des
+     données.
+
+CONTRAINTES
+* Interface entièrement en français, montants formatés avec séparateur de
+  milliers selon la devise choisie.
+* Code complet et fonctionnel, pas de pseudo-code, pas de « TODO à compléter ».
+* Choisis et justifie la structure : fichier HTML unique auto-suffisant ou petit
+  ensemble de fichiers (index.html, style.css, app.js).
+* Fonctionne hors ligne après le premier chargement.
+* Aucune donnée envoyée à un service tiers.
+* Toutes les formules de calcul doivent être documentées dans le code (commentaire
+  au-dessus de chaque formule) et vérifiables à la main.
+* Quand une décision de conception est ambiguë, propose un choix par défaut et
+  signale-le explicitement au lieu de rester vague.
+
+LIVRABLES
+1. Arborescence des fichiers + choix techniques justifiés en 5 lignes.
+2. Le code complet, prêt à copier-coller.
+3. Un jeu de données de démonstration PRÉREMPLI avec AU MOINS 3 scénarios
+   différents (ex. étudiant sans revenu épargnant 500 FCFA/jour pour un téléphone
+   à 120 000 ; salarié épargnant 25 000 FCFA/mois pour un fonds d'urgence ;
+   commerçant visant un stock de 300 000 FCFA sans date limite) — pour prouver
+   que le site fonctionne pour tout profil.
+4. La procédure exacte de mise en ligne sur GitHub Pages : création du dépôt, noms
+   de fichiers, branche à utiliser, réglages Settings > Pages, URL finale, et
+   comment mettre à jour le site après modification. Je ne veux pas que tu
+   prétendes déployer toi-même : je veux les étapes que j'exécute.
+5. Les limites connues de la solution (localStorage non synchronisé entre
+   appareils, effacement du cache, navigation privée) et comment les contourner.
+
+FORMAT
+Markdown, code en blocs délimités, sans préambule ni rappel de ces consignes.
